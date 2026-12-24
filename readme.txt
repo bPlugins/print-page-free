@@ -73,6 +73,14 @@ The build is written to the `build` folder. bpl-tools needs no install of its ow
 * External Services: In this plugin the library requests nothing from bPlugins: product plans and prices are shipped with the plugin. A Buy button on the Pricing or Feature Comparison tab opens the Freemius checkout (checkout.freemius.com) in a new tab only when you click it. Library details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
 
 
+= Printer icons =
+The printer icons you can pick for the button (src/utils/icons.js) are inline SVGs from these open-source icon sets:
+* Flat Color Icons by Icons8 (fcPrinter) – MIT – https://github.com/icons8/flat-color-icons
+* Font Awesome Free 6 by Fonticons, Inc. (faPrinter, "print") – icons CC BY 4.0 – https://fontawesome.com/license/free
+* Feather by Cole Bemis (fiPrinter) – MIT – https://github.com/feathericons/feather
+* Ant Design Icons (aiFillPrinter, aiOutlinePrinter, aiTwotonePrinter) – MIT – https://github.com/ant-design/ant-design-icons
+* Boxicons (biPrinter, "bx-printer") – MIT – https://github.com/atisawd/boxicons
+
 = Feedback =
 - Did you like this plugin? Dislike it? Do you have a feature request? [Please share your feedback with us](mailto:support@bplugins.com 'Send feedback')
 
