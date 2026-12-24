@@ -50,11 +50,24 @@ This plugin is for you if you want to give the option to print a specific part o
 
 == Source Code ==
 
-You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository: 
-[**Print Page on GitHub**](https://github.com/bPlugins/print-page-free)
+The JavaScript and CSS in the plugin's `build` folder are compiled. The download holds only the compiled plugin. The human-readable source code is public on GitHub, where you can also report bugs and contribute:
+
+* Source for this release (1.3.5): https://github.com/bPlugins/print-page-free/tree/v1.3.5
+* Repository: https://github.com/bPlugins/print-page-free
+
+The `src` folder holds the block, its editor settings and the Help & Demos page; `package.json`, `package-lock.json`, `webpack.config.js` and `gulpfile.js` are the build setup.
+
+To build the plugin yourself (Node.js 18 or newer):
+
+1. Clone both repositories side by side in the same folder, for example `wp-content/plugins`:
+   `git clone --branch v1.3.5 https://github.com/bPlugins/print-page-free.git`
+   `git clone --branch v2.3.1 https://github.com/bPlugins/bpl-tools.git`
+2. In the `print-page-free` folder, run `npm ci` and then `npm run build`.
+
+The build is written to the `build` folder. bpl-tools needs no install of its own; it uses the packages installed in `print-page-free`.
 
 = bpl-tools =
-* Source / GitHub: https://github.com/bPlugins/bpl-tools
+* Source / GitHub: https://github.com/bPlugins/bpl-tools (this release was built from tag v2.3.1, commit 5e007c556effbd06b347a8d557c5407b3c9d8524)
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
 * External Services: The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
