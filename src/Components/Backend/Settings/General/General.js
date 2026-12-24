@@ -2,7 +2,7 @@ import { __, sprintf } from '@wordpress/i18n';
 import { PanelBody, ToggleControl, TextControl, SelectControl } from '@wordpress/components';
 import { Label, BtnGroup, Notice } from '../../../../../../bpl-tools/Components';
 import { iconTypes, defaultIcons, variantOptions } from '../../../../utils/options';
-import { PremiumBadge, PremiumPanel } from "../../../../../../bpl-tools/ProControls";
+import { PremiumPanel } from "../../../../../../bpl-tools/ProControls";
 import { variantSwitch } from '../../../../utils/functions';
 
 
@@ -77,10 +77,7 @@ const General = ({ attributes, setAttributes, pricingURL }) => {
             </PanelBody>
 
             <PanelBody className="bPlPanelBody" initialOpen={false}
-                title={<>
-                    {__('Advanced Print Options', 'print-page')}
-                    <PremiumBadge />
-                </>}
+                title={__('Advanced Print Options', 'print-page')}
             >
                 <PremiumPanel
                     title={__('Advanced Print Options', 'print-page')}
