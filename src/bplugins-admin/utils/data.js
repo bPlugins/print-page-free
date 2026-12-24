@@ -202,6 +202,30 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
+			type: 'update',
+			version: '1.3.5 - 17 Dec, 2026',
+			list: [
+				'Removed: The Black Friday deal page, the offer card and the Plugins-page deal link (the sale has ended).'
+			],
+		},
+		{
+			type: 'new',
+			version: '1.3.4 - 2 Dec, 2026',
+			list: [
+				'Added: Black Friday deal page (free sites only, while the sale runs) with live sale prices, a countdown and checkout with the coupon applied.',
+				'Updated: The offer card and the Plugins-page link open the deal page; the sale runs until 7 December 2026.',
+				'Improved: Smaller editor script.'
+			],
+		},
+		{
+			type: 'new',
+			version: '1.3.3 - 17 Nov, 2026',
+			list: [
+				'Added: Black Friday & Cyber Monday campaign banner with dismiss controls.',
+				'Improved: Admin dashboard user experience and action links.'
+			],
+		},
+		{
 			type: 'new',
 			version: '1.3.2 - 13 Jul, 2026',
 			list: ['Added: Elementor getting started instructions.'],
@@ -242,5 +266,3 @@ export const welcomeInfo = (adminUrl) => ({
 		'Button Shadow & Hover Effects'
 	]
 })
-
-
