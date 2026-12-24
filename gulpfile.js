@@ -19,7 +19,7 @@ function bundle() {
       "!README.md",
       "!readme.md",
       "!todo.txt"
-    ])
+    ], { encoding: false }) // gulp 5 reads files as text by default, which corrupts images and .mo files
     .pipe(gulp.dest("bundled/print-page"));
 }
 
@@ -28,7 +28,7 @@ exports.bundle = bundle;
 exports.zip = () => {
   return (
     gulp
-      .src(["bundled/**"])
+      .src(["bundled/**"], { encoding: false })
       .pipe(zip("print-page.zip"))
       .pipe(gulp.dest("zip"))
   );
