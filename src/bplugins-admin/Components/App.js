@@ -2,8 +2,12 @@ import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 
 import Welcome from '../../../../bpl-tools/Admin/Welcome';
 import Demos from '../../../../bpl-tools/Admin/Demos';
-import Pricing from '../../../../bpl-tools/Admin/Pricing';
-import FeatureCompare from '../../../../bpl-tools/Admin/FeatureCompare';
+// The Base components render plan data shipped with the plugin (utils/product.json, refreshed by
+// bin/product-data.js): nothing is requested from api.bplugins.com, and buy buttons open the
+// Freemius hosted checkout in a new tab.
+import PricingBase from '../../../../bpl-tools/Admin/Pricing/Base';
+import FeatureCompareBase from '../../../../bpl-tools/Admin/FeatureCompare/Base';
+import product from '../utils/product.json';
 import Activation from '../../../../bpl-tools/Admin/Activation';
 import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
 
@@ -23,9 +27,9 @@ const App = (props) => {
 
 				<Route path='demos' element={<Demos demoInfo={demoInfo} {...props} />} />
 
-				{!isPremium && <Route path='pricing' element={<Pricing pricingInfo={pricingInfo} options={{}} {...props} />} />}
+				{!isPremium && <Route path='pricing' element={<PricingBase pricingInfo={pricingInfo} options={{}} {...props} product={product} />} />}
 
-				{!isPremium && <Route path='feature-comparison' element={<FeatureCompare plans={['free', 'pro']} {...props} />} />}
+				{!isPremium && <Route path='feature-comparison' element={<FeatureCompareBase plans={['free', 'pro']} {...props} product={product} />} />}
 
 				<Route path='settings' element={<Settings {...props} />} />
 

@@ -7,6 +7,7 @@ function bundle() {
       "**/*",
       "!node_modules/**",
       "!src/**",
+      "!bin/**",
       "!zip/**",
       "!bundled/**",
       "!.git/**",

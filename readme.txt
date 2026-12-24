@@ -55,7 +55,7 @@ The JavaScript and CSS in the plugin's `build` folder are compiled. The download
 * Source for this release (1.3.5): https://github.com/bPlugins/print-page-free/tree/v1.3.5
 * Repository: https://github.com/bPlugins/print-page-free
 
-The `src` folder holds the block, its editor settings and the Help & Demos page; `package.json`, `package-lock.json`, `webpack.config.js` and `gulpfile.js` are the build setup.
+The `src` folder holds the block, its editor settings and the Help & Demos page; `package.json`, `package-lock.json`, `webpack.config.js` and `gulpfile.js` are the build setup. The plans and prices on the Pricing and Feature Comparison tabs are shipped in `src/bplugins-admin/utils/product.json` (refreshed with `npm run product-data`, which runs `bin/product-data.js`), so the page asks no server for them.
 
 To build the plugin yourself (Node.js 18 or newer):
 
@@ -70,7 +70,7 @@ The build is written to the `build` folder. bpl-tools needs no install of its ow
 * Source / GitHub: https://github.com/bPlugins/bpl-tools (this release was built from tag v2.3.1, commit 5e007c556effbd06b347a8d557c5407b3c9d8524)
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* External Services: The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
+* External Services: In this plugin the library requests nothing from bPlugins: product plans and prices are shipped with the plugin. A Buy button on the Pricing or Feature Comparison tab opens the Freemius checkout (checkout.freemius.com) in a new tab only when you click it. Library details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
 
 
 = Feedback =

@@ -10,6 +10,7 @@
 		"lint:js": "wp-scripts lint-js",
 		"format": "wp-scripts format",
 		"build": "wp-scripts build --webpack-copy-php",
+		"product-data": "node bin/product-data.js",
 		"i18n-pot": "wp i18n make-pot . languages/print-page.pot --exclude=\"src\" && node -e \"require('fs').copyFileSync('languages/print-page.pot', 'languages/print-page-en_US.po')\"",
 		"i18n-json": "wp i18n make-json languages/ --no-purge",
 		"i18n-mo": "wp i18n make-mo languages/",

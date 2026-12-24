@@ -1,0 +1,117 @@
+{
+	"id": "21137",
+	"slug": "print-page",
+	"title": "Print Page",
+	"plans": [
+		{
+			"id": "35267",
+			"name": "free",
+			"title": "Free",
+			"description": null,
+			"features": [
+				{
+					"title": "Multiple Default Button Styles",
+					"description": null
+				},
+				{
+					"title": "One-Click Full Page Print",
+					"description": null
+				},
+				{
+					"title": "Print Specific Page Sections",
+					"description": null
+				},
+				{
+					"title": "Built-In Print Icon Support",
+					"description": null
+				},
+				{
+					"title": "Basic Button Color Options",
+					"description": null
+				},
+				{
+					"title": "Hover Color Customization",
+					"description": null
+				},
+				{
+					"title": "Lightweight &amp; Fast Printing",
+					"description": null
+				}
+			]
+		},
+		{
+			"id": "35268",
+			"name": "pro",
+			"title": "Pro",
+			"description": null,
+			"pricing": [
+				{
+					"licenses": 1,
+					"lifetime": 29
+				},
+				{
+					"licenses": 3,
+					"lifetime": 69
+				},
+				{
+					"licenses": null,
+					"lifetime": 199
+				}
+			],
+			"features": [
+				{
+					"title": "Multiple Default Button Styles",
+					"description": null
+				},
+				{
+					"title": "One-Click Full Page Print",
+					"description": null
+				},
+				{
+					"title": "Print Specific Page Sections",
+					"description": null
+				},
+				{
+					"title": "Built-In Print Icon Support",
+					"description": null
+				},
+				{
+					"title": "Basic Button Color Options",
+					"description": null
+				},
+				{
+					"title": "Hover Color Customization",
+					"description": null
+				},
+				{
+					"title": "Lightweight &amp; Fast Printing",
+					"description": null
+				},
+				{
+					"title": "10 Exclusive Pro Button Styles",
+					"description": null
+				},
+				{
+					"title": "Advanced Print Options &amp; Layouts",
+					"description": null
+				},
+				{
+					"title": "Advanced Button Typography",
+					"description": null
+				},
+				{
+					"title": "Responsive Padding &amp; Spacing",
+					"description": null
+				},
+				{
+					"title": "Dashed, Dotted &amp; Double Borders",
+					"description": null
+				},
+				{
+					"title": "Button Shadow &amp; Hover Effects",
+					"description": null
+				}
+			]
+		}
+	]
+}
