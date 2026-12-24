@@ -2,6 +2,19 @@ import { __ } from '@wordpress/i18n';
 
 import { printerIcons } from './icons';
 
+// Style previews shown in the toolbar popover: screenshots of the plugin's own buttons, shipped with
+// the plugin (webpack copies them to build/images/), so the editor loads no image from another site.
+import previewDefault from '../images/previews/default.png';
+import previewIconFocus from '../images/previews/icon-focus.png';
+import previewRoundedPill from '../images/previews/rounded-pill.png';
+import previewOutline from '../images/previews/outline.png';
+import previewFloating from '../images/previews/floating.png';
+import previewInteractive from '../images/previews/interactive.png';
+import previewRetro from '../images/previews/retro.png';
+import previewBrutalist from '../images/previews/brutalist.png';
+import previewEffect from '../images/previews/effect.png';
+import previewTextHeavy from '../images/previews/text-heavy.png';
+
 export const iconTypes = [
 	{ label: __('Default', 'print-page'), value: 'default' },
 	{ label: __('URL/Upload', 'print-page'), value: 'url' }
@@ -39,7 +52,7 @@ export const toolTipPresets = [
 	{
 		label: "Default",
         value: "default",
-		img: "https://i.ibb.co.com/50D8Bht/default.png",
+		img: previewDefault,
 		height: "auto",
 		width: "160px",
 		isPro: false
@@ -47,7 +60,7 @@ export const toolTipPresets = [
 	{
 		label: "Icon Focus",
         value: "iconFocus",
-		img: "https://i.ibb.co.com/1tGqC6ng/icon-focus.png",
+		img: previewIconFocus,
 		height: "auto",
 		width: "160px",
 		isPro: true
@@ -55,7 +68,7 @@ export const toolTipPresets = [
 	{
 		label: "Rounded Pill",
         value: "roundedPill",
-		img: "https://i.ibb.co.com/SwtRDyMt/rounded-pill.png",
+		img: previewRoundedPill,
 		height: "auto",
 		width: "160px",
 		isPro: true
@@ -63,7 +76,7 @@ export const toolTipPresets = [
 	{
 		label: "Outline Style",
         value: "outlineStyle",
-		img: "https://i.ibb.co.com/zVJzF0Rt/outline.png",
+		img: previewOutline,
 		height: "auto",
 		width: "160px",
 		isPro: true
@@ -71,7 +84,7 @@ export const toolTipPresets = [
 	{
 		label: "Floating Action",
         value: "floatingAction",
-		img: "https://i.ibb.co.com/7JCQtDkg/floating.png",
+		img: previewFloating,
 		height: "auto",
 		width: "160px",
 		isPro: true
@@ -79,7 +92,7 @@ export const toolTipPresets = [
 	{
 		label: "Interactive Hover",
         value: "interactiveHover",
-		img: "https://i.ibb.co.com/Gvh6X1Tk/interactive.png",
+		img: previewInteractive,
 		height: "auto",
 		width: "160px",
 		isPro: true
@@ -87,7 +100,7 @@ export const toolTipPresets = [
 	{
 		label: "Retro",
         value: "retro",
-		img: "https://i.ibb.co.com/ccLM5bfb/retro.png",
+		img: previewRetro,
 		height: "auto",
 		width: "160px",
 		isPro: true
@@ -95,7 +108,7 @@ export const toolTipPresets = [
 	{
 		label: "Brutalist",
         value: "brutalist",
-		img: "https://i.ibb.co.com/Ld6JzM6f/brutalist.png",
+		img: previewBrutalist,
 		height: "auto",
 		width: "160px",
 		isPro: true
@@ -103,7 +116,7 @@ export const toolTipPresets = [
 	{
 		label: "3D Effect",
         value: "effect",
-		img: "https://i.ibb.co.com/xKz1p31g/effect.png",
+		img: previewEffect,
 		height: "auto",
 		width: "160px",
 		isPro: true
@@ -111,7 +124,7 @@ export const toolTipPresets = [
 	{
 		label: "Text Heavy",
         value: "textHeavy",
-		img: "https://i.ibb.co.com/tMDvcVVF/text-heavy.png",
+		img: previewTextHeavy,
 		height: "auto",
 		width: "160px",
 		isPro: true
