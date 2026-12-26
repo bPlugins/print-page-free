@@ -122,7 +122,7 @@ The printer icons you can pick for the button (src/utils/icons.js) are inline SV
 
 [**Advanced Post Block**](https://bplugins.com/products/advanced-post-block/) – Show posts and custom posts in different layouts.
 
-### Enjoyign Print Page Box Block?
+### Enjoying Print Page Block?
 
 Your support helps us improve and bring more useful blocks to the WordPress community!
 
@@ -218,7 +218,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Added:** Added Gulp task configurations (gulpfile.js and package.json) to automate cross-platform release packaging.
 * **Updated:** Redesigned the shortcode copy-to-clipboard UI column in the print CPT admin table for a better user experience.
 * **Updated:** Migrated PHP class controllers directly under the includes/ directory and refactored code to use namespace PrintPage to comply with standard coding guidelines.
-* **Improved:** Unlocked previously locked pro fields in the Gutenberg editor and introduced a clean, non-intrusive notices UI to display premium feature requirements.
+* **Improved:** Removed the Pro fields from the free Gutenberg editor and added short notices that name the Pro features instead.
 * **Fixed:** Fixed multiple security issues flagged by WordPress Plugin Check (PCP), including direct access checks (ABSPATH), wp_unslash sanitization for AJAX, and translation string escaping for wp_die.
 
 = 1.2.8 - 03 May, 2026 =
