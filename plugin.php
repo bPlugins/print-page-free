@@ -21,7 +21,7 @@ if ( function_exists( 'pp_fs' ) ) {
 	pp_fs()->set_basename( true, __FILE__ );
 } else {
     // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound
-    define( 'PPB_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.3.5' );
+    define( 'PPB_VERSION', '1.3.5' );
     // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound
     define( 'PPB_DIR_URL', plugin_dir_url( __FILE__ ) );
     // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound
