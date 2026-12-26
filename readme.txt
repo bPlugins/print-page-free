@@ -96,6 +96,17 @@ The build is written to the `build` folder. bpl-tools needs no install of its ow
 * Purpose: The optional usage-data opt-in described under External services. Nothing is sent unless the administrator clicks "Allow & Continue".
 * Print Page ships its own copy: `bin/scope-fs-lite.js` adds the `printpage` prefix to the SDK's classes, functions and scripts, so it never runs another plugin's copy of the SDK.
 
+= Other open-source libraries in the build =
+The `build` folder also contains these npm packages. Their exact versions are pinned in `package-lock.json`.
+* React Router (react-router-dom 7.9.4) – MIT – https://github.com/remix-run/react-router. Used only on the Help & Demos admin page (`build/admin-dashboard.js`) to switch between its tabs. It is not loaded in the block editor or on the front end.
+* Immer 10.1.3 – MIT – https://github.com/immerjs/immer. Used in the block editor (`build/index.js`) to update nested block settings. The bpl-tools editor controls use Immer 11.2.14, installed under the npm alias `immer-bpl-tools`. Immer is not loaded on the front end.
+
+= Why some libraries are not the newest version =
+Print Page 1.3.5 is built and tested with the versions below. The build is reproducible: the steps above give the same files as the download. We update a library in a release where we can test every block and setting with it.
+* Freemius Lite SDK: v2.3.4 is the newest version.
+* React Router 7.9.4 (newest: 7.18.8): npm lists security advisories for this version. They concern features Print Page does not use: server-side rendering, data loaders and actions, `redirect()`, and links or paths built from untrusted input. Print Page uses only the client-side `HashRouter`, with fixed tab paths written in the plugin, on a page that only administrators can open.
+* Immer 10.1.3 (newest: 11.2.26): version 11 is a major release. npm lists no security advisories for 10.1.3. The bpl-tools controls already use Immer 11.
+* bpl-tools v2.3.1 (newest: v3.2.0): version 3 changes the shared editor controls and Help page components. Moving to it needs a full test of existing blocks and settings, so it is planned for a later release.
 
 = Printer icons =
 The printer icons you can pick for the button (src/utils/icons.js) are inline SVGs from these open-source icon sets:
