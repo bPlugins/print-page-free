@@ -36,6 +36,12 @@ const FREE_FEATURES = [
 	'Lightweight &amp; Fast Printing',
 ].map( ( title ) => ( { title, description: null } ) );
 
+// Pro lines on the sales site that would misstate the free plugin, and what to show instead.
+// All 10 button styles are in free as well (Pro has the same 10), so they are not a Pro feature.
+const PRO_FIXES = {
+	'10 Exclusive Pro Button Styles': 'Custom Icon Upload',
+};
+
 const honestFeatures = ( plans ) => {
 	const free = plans.find( ( p ) => 'free' === p.name );
 	const oldFree = new Set( ( free?.features || [] ).map( ( f ) => f.title ) );
@@ -43,7 +49,7 @@ const honestFeatures = ( plans ) => {
 		...p,
 		features: 'free' === p.name
 			? FREE_FEATURES
-			: [ ...FREE_FEATURES, ...( p.features || [] ).filter( ( f ) => ! oldFree.has( f.title ) && ! FREE_FEATURES.some( ( ff ) => ff.title === f.title ) ) ],
+			: [ ...FREE_FEATURES, ...( p.features || [] ).filter( ( f ) => ! oldFree.has( f.title ) && ! FREE_FEATURES.some( ( ff ) => ff.title === f.title ) ).map( ( f ) => ( PRO_FIXES[ f.title ] ? { ...f, title: PRO_FIXES[ f.title ] } : f ) ) ],
 	} ) );
 };
 

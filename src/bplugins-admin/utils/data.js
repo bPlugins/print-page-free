@@ -254,7 +254,7 @@ export const welcomeInfo = (adminUrl) => ({
 	changelogsLimit: 5,
 	changelogsReadMoreLabel: 'View More Changelogs',
 	proFeatures: [
-		'10 Exclusive Pro Button Styles',
+		'Custom Icon Upload', // the 10 button styles are free too, so they are not listed as Pro
 		'Advanced Print Options & Layouts',
 		'Elegant Modal-Based Print Preview',
 		'Enhanced Print Controls',
