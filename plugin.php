@@ -17,9 +17,9 @@
 // ABS PATH
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
-if ( function_exists( 'pp_fs' ) ) {
-	pp_fs()->set_basename( true, __FILE__ );
-} else {
+// Print Page Pro is active and already loaded (it defines pp_fs()): the free plugin stays idle and
+// leaves Pro running. It never deactivates Pro or any other plugin.
+if ( ! function_exists( 'pp_fs' ) ) {
     // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound
     define( 'PPB_VERSION', '1.3.5' );
     // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound
