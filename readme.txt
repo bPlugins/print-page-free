@@ -33,7 +33,7 @@ This plugin is for you if you want to give the option to print a specific part o
 - **Advanced Typography Control**: Customize your button text with Google Fonts, letter spacing, line height, and font weight for a perfect look.
 - **Responsive Padding & Spacing**: Set different padding for desktop, tablet, and mobile views for total design control.
 - **Advanced Border Styles**: Access dashed, dotted, and double border styles with custom radius per corner.
-- **Button Shadow & Hover Shadow Effects**: Add modern soft shadows, neon glows, or layered hover shadows to enhance button depth.
+- **Custom Shadow & Hover Shadow Controls**: Set your own shadow and hover shadow for any button (the free button styles already come with their own shadows).
 
 
 **[Get Pro Version](https://bplugins.com/products/print-page/pricing)**
@@ -55,7 +55,8 @@ The block and the print button on your pages never contact an outside server: pr
 = Usage data (bPlugins / Freemius), only if you opt in =
 After activation an administrator (the manage_options capability) is asked whether to share usage data. Nothing is sent unless the administrator clicks "Allow & Continue"; "Skip" sends nothing.
 
-* When the administrator clicks "Allow & Continue", the form sends their name and email, the site URL, site title and admin URL, and the WordPress, PHP and plugin versions to Freemius (wp.freemius.com) to create the account.
+* When the administrator clicks "Allow & Continue", the form sends their name and email, the site URL, site title, admin URL and language, the WordPress, PHP, plugin and SDK versions and an anonymous site ID to Freemius (wp.freemius.com) to create the account.
+* Right after that, the plugin asks bPlugins (api.bplugins.com, which passes it to Freemius) for the new account details (name and email), using the keys Freemius returned, and saves them in the site's database.
 * After opting in, the plugin tells bPlugins (api.bplugins.com, which passes it to Freemius) when it is activated or deactivated and when the sharing permission changes. It sends the site URL, site title, language, the WordPress, PHP, plugin and SDK versions and an anonymous site ID.
 * Freemius: Terms https://freemius.com/terms/ and Privacy Policy https://freemius.com/privacy/
 * bPlugins: Terms https://bplugins.com/terms-of-service/ and Privacy Policy https://bplugins.com/privacy-policy/
@@ -94,18 +95,18 @@ The build is written to the `build` folder. bpl-tools needs no install of its ow
 * Source / GitHub: https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.4 (tag v2.3.4, commit 357dd5ea43f2c8e42748d4004924e2c1f2297b68). The opt-in screen's compiled files in `vendor/freemius-lite/build` are built from its `src/opt-in` folder with `npm ci` and `npm run build`.
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: The optional usage-data opt-in described under External services. Nothing is sent unless the administrator clicks "Allow & Continue".
-* Print Page ships its own copy: `bin/scope-fs-lite.js` adds the `printpage` prefix to the SDK's classes, functions and scripts, so it never runs another plugin's copy of the SDK.
+* Print Page ships its own copy: `bin/scope-fs-lite.js` adds the `printpage` prefix to the SDK's classes, functions and scripts, so it never runs another plugin's copy of the SDK. The same script limits the "confirm your email" notice to the Dashboard, the Plugins screen and Print Page's own screens, and removes unused CSS.
 
 = Other open-source libraries in the build =
 The `build` folder also contains these npm packages. Their exact versions are pinned in `package-lock.json`.
 * React Router (react-router-dom 7.18.8, the newest version) – MIT – https://github.com/remix-run/react-router. Used only on the Help & Demos admin page (`build/admin-dashboard.js`) to switch between its tabs. It is not loaded in the block editor or on the front end.
-* Immer 10.1.3 – MIT – https://github.com/immerjs/immer. Used in the block editor (`build/index.js`) to update nested block settings. The bpl-tools editor controls use Immer 11.2.14, installed under the npm alias `immer-bpl-tools`. Immer is not loaded on the front end.
+* Immer 11.2.26 (the newest version) – MIT – https://github.com/immerjs/immer. Used in the block editor (`build/index.js`) to update nested block settings. The bpl-tools editor controls use the same version, installed under the npm alias `immer-bpl-tools`. Immer is not loaded on the front end.
 
 = Why some libraries are not the newest version =
 Print Page 1.3.5 is built and tested with the versions below. The build is reproducible: the steps above give the same files as the download. We update a library in a release where we can test every block and setting with it.
 * Freemius Lite SDK: v2.3.4 is the newest version.
 * React Router: 7.18.8 is the newest version (`npm audit` reports no known vulnerabilities in the packages that ship).
-* Immer 10.1.3 (newest: 11.2.26): version 11 is a major release. npm lists no security advisories for 10.1.3. The bpl-tools controls already use Immer 11.
+* Immer: 11.2.26 is the newest version.
 * bpl-tools v2.3.1 (newest: v3.2.0): version 3 changes the shared editor controls and Help page components. Moving to it needs a full test of existing blocks and settings, so it is planned for a later release.
 
 = Style preview images =
@@ -205,10 +206,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 = 1.3.5 - 26 Dec, 2026 =
 * **Security:** The shortcode shows only Print Page buttons and no longer fails without an id; "Remove Elements" selectors are checked before printing.
 * **Privacy:** The Help page asks no bPlugins server (plans and prices ship with the plugin), and the style previews ship with the plugin.
-* **Changed:** The Help page and readme describe free and Pro features correctly; no Pro badge or Pro-only switches in the free editor.
+* **Changed:** The Help page and readme describe free and Pro features correctly; no Pro badge or Pro-only switches in the free editor. With Print Page Pro active, the free plugin stays idle and no longer switches Pro off.
 * **Fixed:** Uninstalling keeps the shared posts and settings while Print Page Pro is installed.
-* **Improved:** Smaller editor styles that no longer change other blocks, Print Page prefixes on its own script and CSS names, every text uses the print-page text domain, and the translation template is up to date.
-* **Updated:** Freemius Lite SDK 2.3.4 (Print Page's own copy) and React Router 7.18.8. Requires PHP 7.4; tested up to WordPress 7.2.
+* **Improved:** Smaller editor styles that no longer change other blocks, Print Page prefixes on its own script and CSS names, every translatable text uses the print-page text domain, and the translation template is up to date.
+* **Updated:** Freemius Lite SDK 2.3.4 (Print Page's own copy), React Router 7.18.8 and Immer 11.2.26. Requires PHP 7.4; tested up to WordPress 7.2.
 * **Removed:** The ended Black Friday deal page and offer card, plugins closed on WordPress.org from Our Plugins, and empty translation files.
 
 = 1.3.4 - 2 Dec, 2026 =

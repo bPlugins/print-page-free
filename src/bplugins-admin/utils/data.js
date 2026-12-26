@@ -203,10 +203,10 @@ export const welcomeInfo = (adminUrl) => ({
 			list: [
 				'Security: The shortcode shows only Print Page buttons and no longer fails without an id; "Remove Elements" selectors are checked before printing.',
 				'Privacy: The Help page asks no bPlugins server (plans and prices ship with the plugin), and the style previews ship with the plugin.',
-				'Changed: The Help page and readme describe free and Pro features correctly; no Pro badge or Pro-only switches in the free editor.',
+				'Changed: The Help page and readme describe free and Pro features correctly; no Pro badge or Pro-only switches in the free editor. With Print Page Pro active, the free plugin stays idle and no longer switches Pro off.',
 				'Fixed: Uninstalling keeps the shared posts and settings while Print Page Pro is installed.',
-				'Improved: Smaller editor styles that no longer change other blocks, Print Page prefixes on its own script and CSS names, every text uses the print-page text domain, and the translation template is up to date.',
-				'Updated: Freemius Lite SDK 2.3.4 (Print Page\'s own copy) and React Router 7.18.8. Requires PHP 7.4; tested up to WordPress 7.2.',
+				'Improved: Smaller editor styles that no longer change other blocks, Print Page prefixes on its own script and CSS names, every translatable text uses the print-page text domain, and the translation template is up to date.',
+				'Updated: Freemius Lite SDK 2.3.4 (Print Page\'s own copy), React Router 7.18.8 and Immer 11.2.26. Requires PHP 7.4; tested up to WordPress 7.2.',
 				'Removed: The ended Black Friday deal page and offer card, plugins closed on WordPress.org from Our Plugins, and empty translation files.'
 			],
 		},
@@ -248,7 +248,7 @@ export const welcomeInfo = (adminUrl) => ({
 				'Added: Added Gulp task configurations (gulpfile.js and package.json) to automate cross-platform release packaging.',
 				'Updated: Redesigned the shortcode copy-to-clipboard UI column in the print CPT admin table for a better user experience.',
 				'Updated: Migrated PHP class controllers directly under the includes/ directory and refactored code to use namespace PrintPage to comply with standard coding guidelines.',
-				'Improved: Unlocked previously locked pro fields in the Gutenberg editor and introduced a clean, non-intrusive notices UI to display premium feature requirements.',
+				'Improved: Removed the locked fields from the Gutenberg editor and replaced them with short, non-intrusive notices.',
 				'Fixed: Fixed multiple security issues flagged by WordPress Plugin Check (PCP), including direct access checks (ABSPATH), wp_unslash sanitization for AJAX, and translation string escaping for wp_die.'
 			]
 		}
