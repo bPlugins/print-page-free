@@ -12,10 +12,13 @@ class Shortcode {
     }
 
     function ppb_shortcode($atts){
-        $post_id = $atts['id'];
-        $post = get_post( $post_id );
+        // [print_page] with no id used to be a PHP 8 fatal error; ids the plugin creates are always numbers.
+        $atts = shortcode_atts( [ 'id' => 0 ], $atts, 'print_page' );
+        $post_id = absint( $atts['id'] );
+        $post = $post_id ? get_post( $post_id ) : null;
 
-        if ( !$post ) {
+        // Only Print Page buttons (the plugin only ever generates their ids), never other posts or post types.
+        if ( ! $post || 'print_page' !== $post->post_type ) {
             return '';
         }
 
