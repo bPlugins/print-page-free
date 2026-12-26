@@ -103,24 +103,13 @@ The printer icons you can pick for the button (src/utils/icons.js) are inline SV
 - Did you like this plugin? Dislike it? Do you have a feature request? [Please share your feedback with us](mailto:support@bplugins.com 'Send feedback')
 
 
-### Check out the Parent Plugin of this plugin-
-
-[**B Blocks**](https://bblockswp.com) – A blocks collection and page building tool for Gutenberg.
-
-
 ### Check out our other WordPress Plugins-
 
 [**Html5 Video Player**](https://bplugins.com/products/html5-video-player/) – Display videos as single and playlist in multiple skins.
 
 [**PDF Poster**](https://bplugins.com/products/pdf-poster/) – Display/Embed PDF files with different styles.
 
-[**Html5 Audio Player**](https://bplugins.com/products/html5-audio-player/) – Listen audios with awesome visuals.
-
-[**Panorama Viewer**](https://bplugins.com/products/panorama/) – 360 Virtual Tour, Panoramic image viewer and More.
-
 [**3D Viewer**](https://bplugins.com/products/3d-viewer/) – Embed 3D models and 3D products with interaction.
-
-[**Advanced Post Block**](https://bplugins.com/products/advanced-post-block/) – Show posts and custom posts in different layouts.
 
 ### Enjoying Print Page Block?
 
