@@ -1,8 +1,8 @@
 import { registerBlockType } from '@wordpress/blocks';
 
-// Shared bpl-tools inspector styles (.bPlTabPanel, .bPlPanelBody…). The Components barrel is marked
-// side-effect-free in webpack.config.js, which would otherwise drop its own import of this file.
-import '../../bpl-tools/Components/style.scss';
+// Inspector panel styles (.bPlTabPanel, .bPlPanelBody…): a local copy of bpl-tools' Components/style.scss
+// with only the rules Print Page uses (the Components barrel is side-effect-free in webpack.config.js).
+import './utils/bpl-panels.scss';
 import './editor.scss';
 import metadata from './block.json';
 import Edit from './Components/Backend/Edit';
