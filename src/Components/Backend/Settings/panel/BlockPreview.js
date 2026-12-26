@@ -3,7 +3,7 @@ import { Button, Popover } from "@wordpress/components";
 import "./BlockPreview.scss";
 
 
-const BlockPreview = ({ options, value, onChange, isPremium }) => {
+const BlockPreview = ({ options, value, onChange }) => {
     const [activeIndex, setActiveIndex] = useState(null);
 
     const handleButtonClick = (blockValue, idx) => {

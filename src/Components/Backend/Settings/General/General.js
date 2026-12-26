@@ -92,7 +92,10 @@ const General = ({ attributes, setAttributes, pricingURL }) => {
                 <ToggleControl label={__('Show Icon', 'print-page')} checked={isIcon} onChange={val => setAttributes({ isIcon: val })} />
 
                 {isIcon && <>
-                    <BtnGroup label={__('Icon Type', 'print-page')} value={icon.type} onChange={val => setAttributes({ icon: { ...icon, type: val } })} options={iconTypes} />
+                    {/* The URL icon is a Pro setting. The type switch shows only on a block saved with a URL icon, so it can go back to a default icon; the saved icon still displays (Icon.js). */}
+                    {'url' === icon.type && (
+                        <BtnGroup label={__('Icon Type', 'print-page')} value={icon.type} onChange={val => setAttributes({ icon: { ...icon, type: val } })} options={iconTypes} />
+                    )}
 
                     {'url' !== icon.type && (
                         <BtnGroup

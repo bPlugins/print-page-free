@@ -19,7 +19,7 @@ import Settings from './Settings';
 const openPlugins = ['3d-viewer', 'html5-video-player', 'pdf-poster', 'document-emberdder', 'advance-custom-html', 'b-carousel-block', 'embed-lottie-player'];
 
 const App = (props) => {
-	const { isPremium, adminUrl } = props;
+	const { adminUrl } = props;
 
 	return <Router>
 		<Routes>
@@ -30,9 +30,9 @@ const App = (props) => {
 
 				<Route path='demos' element={<Demos demoInfo={demoInfo} {...props} />} />
 
-				{!isPremium && <Route path='pricing' element={<PricingBase pricingInfo={pricingInfo} options={{}} {...props} product={product} />} />}
+				<Route path='pricing' element={<PricingBase pricingInfo={pricingInfo} options={{}} {...props} product={product} />} />
 
-				{!isPremium && <Route path='feature-comparison' element={<FeatureCompareBase plans={['free', 'pro']} {...props} product={product} />} />}
+				<Route path='feature-comparison' element={<FeatureCompareBase plans={['free', 'pro']} {...props} product={product} />} />
 
 				<Route path='settings' element={<Settings {...props} />} />
 

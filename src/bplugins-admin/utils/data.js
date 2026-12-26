@@ -3,18 +3,14 @@ import { gutenbergTabIcon, shortcodeTabIcon, elementorTabIcon } from "./icons";
 const slug = 'print-page';
 
 export const dashboardInfo = (info) => {
-	const { version, isPremium, hasPro, deleteDataOnUninstall, uninstallNonce, adminUrl = '' } = info;
-
-	const proSuffix = isPremium ? ' Pro' : '';
+	const { version, deleteDataOnUninstall, uninstallNonce, adminUrl = '' } = info;
 
 	return {
-		name: `Print Page Block${proSuffix}`,
-		displayName: `Print Page Block${proSuffix} - Print Full Page or Specific Section`,
+		name: 'Print Page Block',
+		displayName: 'Print Page Block - Print Full Page or Specific Section',
 		description: 'Add a customizable print button to your page. You can print a full page or a specific section, include an icon or text, and control layout options like headers, footers, and styles.',
 		slug,
 		version,
-		isPremium,
-		hasPro,
 		deleteDataOnUninstall,
 		uninstallNonce,
 		adminUrl,

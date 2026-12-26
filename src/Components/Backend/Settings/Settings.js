@@ -10,7 +10,7 @@ import { variantSwitch } from '../../../utils/functions';
 import { tabController } from '../../../../../bpl-tools/utils/functions';
 
 
-const Settings = ({ attributes, setAttributes, isPremium }) => {
+const Settings = ({ attributes, setAttributes }) => {
 	const { alignment, buttonVariant = 'default' } = attributes || {};
 
 	// Help page Pricing tab, URL from PHP (includes/Init.php: admin_url()).
@@ -39,7 +39,6 @@ const Settings = ({ attributes, setAttributes, isPremium }) => {
 
 			<BlockPreview
 				options={toolTipPresets}
-				isPremium={isPremium}
 				value={buttonVariant}
 				onChange={(val) => setAttributes(variantSwitch(val, attributes))}
 			/>
