@@ -2,7 +2,8 @@
 // A copy of bpl-tools v2.3.1 Components/style.scss (GPL-2.0-or-later, https://github.com/bPlugins/bpl-tools),
 // without the rules Print Page never uses: block icon colour, "now editing" outline, inspector info and
 // sale note, auto-width tabs, toolbar, help tooltip, date-time picker, repeater item buttons, help/rate
-// links, flex helpers, custom popover, and 39 of the 43 spacing classes. The shared library stays unchanged.
+// links, flex helpers, custom popover, and 39 of the 43 spacing classes. Rules that bpl-tools applies to the
+// whole editor are limited to Print Page's own panels and block. The shared library stays unchanged.
 
 $primaryColor: #146EF5;
 $primaryColor100: #e7f0fe;
@@ -19,30 +20,26 @@ $secondaryColor: #FF7A00;
 $titleColor: #070127;
 $contentColor: #485781;
 
-// Block Align
-.edit-post-visual-editor .editor-styles-wrapper {
-	max-width: inherit !important;
-}
-
-.block-editor-block-list__block[data-align='full'],
-.wp-block[data-align='full'] {
+// Full-width alignment for this block only (bpl-tools sets it on every block in the editor).
+.wp-block-ppb-print-page[data-align='full'] {
 	max-width: 100% !important;
 }
 
-// Spacing utilities used by Print Page (bpl-tools makes 43; only these four are used, mt20 + mb5 by its Label)
-.mt10 {
+// Spacing utilities used by Print Page (bpl-tools makes 43; only these four are used, mt20 + mb5 by its Label),
+// limited to Print Page's sidebar panels and popovers. :where() keeps the original specificity.
+:where(.bPlTabPanel, .bPlPanelBody, .bPlDropdownPopover) .mt10 {
 	margin-top: 10px !important;
 }
 
-.mt15 {
+:where(.bPlTabPanel, .bPlPanelBody, .bPlDropdownPopover) .mt15 {
 	margin-top: 15px !important;
 }
 
-.mt20 {
+:where(.bPlTabPanel, .bPlPanelBody, .bPlDropdownPopover) .mt20 {
 	margin-top: 20px !important;
 }
 
-.mb5 {
+:where(.bPlTabPanel, .bPlPanelBody, .bPlDropdownPopover) .mb5 {
 	margin-bottom: 5px !important;
 }
 
@@ -114,7 +111,7 @@ $contentColor: #485781;
 	}
 }
 
-.components-button.has-icon .dashicon {
+:where(.bPlTabPanel, .bPlPanelBody, .bPlDropdownPopover) .components-button.has-icon .dashicon {
 	margin: 0;
 }
 
