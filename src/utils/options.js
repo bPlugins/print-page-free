@@ -54,79 +54,69 @@ export const toolTipPresets = [
         value: "default",
 		img: previewDefault,
 		height: "auto",
-		width: "160px",
-		isPro: false
+		width: "160px"
 	},
 	{
 		label: "Icon Focus",
         value: "iconFocus",
 		img: previewIconFocus,
 		height: "auto",
-		width: "160px",
-		isPro: true
+		width: "160px"
 	},
 	{
 		label: "Rounded Pill",
         value: "roundedPill",
 		img: previewRoundedPill,
 		height: "auto",
-		width: "160px",
-		isPro: true
+		width: "160px"
 	},
 	{
 		label: "Outline Style",
         value: "outlineStyle",
 		img: previewOutline,
 		height: "auto",
-		width: "160px",
-		isPro: true
+		width: "160px"
 	},
 	{
 		label: "Floating Action",
         value: "floatingAction",
 		img: previewFloating,
 		height: "auto",
-		width: "160px",
-		isPro: true
+		width: "160px"
 	},
 	{
 		label: "Interactive Hover",
         value: "interactiveHover",
 		img: previewInteractive,
 		height: "auto",
-		width: "160px",
-		isPro: true
+		width: "160px"
 	},
 	{
 		label: "Retro",
         value: "retro",
 		img: previewRetro,
 		height: "auto",
-		width: "160px",
-		isPro: true
+		width: "160px"
 	},
 	{
 		label: "Brutalist",
         value: "brutalist",
 		img: previewBrutalist,
 		height: "auto",
-		width: "160px",
-		isPro: true
+		width: "160px"
 	},
 	{
 		label: "3D Effect",
         value: "effect",
 		img: previewEffect,
 		height: "auto",
-		width: "160px",
-		isPro: true
+		width: "160px"
 	},
 	{
 		label: "Text Heavy",
         value: "textHeavy",
 		img: previewTextHeavy,
 		height: "auto",
-		width: "160px",
-		isPro: true
+		width: "160px"
 	},
 ];

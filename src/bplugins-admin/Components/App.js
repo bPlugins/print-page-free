@@ -8,7 +8,6 @@ import Demos from '../../../../bpl-tools/Admin/Demos';
 import PricingBase from '../../../../bpl-tools/Admin/Pricing/Base';
 import FeatureCompareBase from '../../../../bpl-tools/Admin/FeatureCompare/Base';
 import product from '../utils/product.json';
-import Activation from '../../../../bpl-tools/Admin/Activation';
 import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
 
 import Layout from './Layout';
@@ -16,7 +15,7 @@ import { demoInfo, pricingInfo, welcomeInfo } from '../utils/data';
 import Settings from './Settings';
 
 const App = (props) => {
-	const { isPremium, hasPro, adminUrl } = props;
+	const { isPremium, adminUrl } = props;
 
 	return <Router>
 		<Routes>
@@ -32,8 +31,6 @@ const App = (props) => {
 				{!isPremium && <Route path='feature-comparison' element={<FeatureCompareBase plans={['free', 'pro']} {...props} product={product} />} />}
 
 				<Route path='settings' element={<Settings {...props} />} />
-
-				{hasPro && <Route path='activation' element={<Activation {...props} />} />}
 
 				<Route path='our-plugins' element={<OurPlugins {...props} />} />
 

@@ -32,9 +32,6 @@ const BlockPreview = ({ options, value, onChange, isPremium }) => {
                             onMouseLeave={() => handleMouseInteraction(idx, false)}
                         >
                             <span className="bplOpacity75">{theme.label}</span>
-                            {/* {(theme?.isPro && !isPremium) && (
-                                <span className={`labelPro ${value === theme?.value ? "labelProActive" : ""}`}> Pro </span>
-                            )} */}
                         </Button>
                     </div>
                     {activeIndex === idx && (
