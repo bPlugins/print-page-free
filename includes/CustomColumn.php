@@ -23,7 +23,7 @@ class CustomColumn {
         if ($column_name == 'shortcode') {
             echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_ID) . '">
                     <input value="[print_page id=' . esc_attr($post_ID) . ']" onclick="copyBPlAdminShortcode(\'' . esc_attr($post_ID) . '\')" readonly>
-                    <span class="tooltip">Copy To Clipboard</span>
+                    <span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'print-page' ) . '</span>
                   </div>';
         }
     }
