@@ -21,8 +21,8 @@ class CustomColumn {
 
     function ppb_ManageCustomColumns($column_name, $post_ID){
         if ($column_name == 'shortcode') {
-            echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_ID) . '">
-                    <input value="[print_page id=' . esc_attr($post_ID) . ']" onclick="copyBPlAdminShortcode(\'' . esc_attr($post_ID) . '\')" readonly>
+            echo '<div class="printPageShortcodeCopy" id="printPageShortcodeCopy-' . esc_attr($post_ID) . '">
+                    <input value="[print_page id=' . esc_attr($post_ID) . ']" onclick="printPageBlockCopyShortcode(\'' . esc_attr($post_ID) . '\')" readonly>
                     <span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'print-page' ) . '</span>
                   </div>';
         }
