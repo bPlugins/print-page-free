@@ -28,7 +28,7 @@ module.exports = {
 			// `import './style.scss'` is re-added in src/index.js so the shared panel styles stay.
 			{ test: /[\\/]bpl-tools[\\/]Components[\\/]index\.js$/, sideEffects: false },
 			// bpl-tools is built against Immer 11; this plugin's own code uses Immer 10. Give each the version
-			// it was written for (immer-bpl-tools is an npm alias for immer@11.2.14 in package.json).
+			// it was written for (immer-bpl-tools is an npm alias for immer@11.2.26 in package.json).
 			{ include: path.resolve( __dirname, '../bpl-tools' ), resolve: { alias: { immer: 'immer-bpl-tools' } } },
 		],
 	},
