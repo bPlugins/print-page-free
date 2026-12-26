@@ -17,15 +17,27 @@ class Enqueue {
         
         if ('print_page' === $typenow) {
 
-            wp_enqueue_script( 'admin-post-js', PPB_DIR_URL . 'build/admin-post.js', [], PPB_VERSION, true );
+            $post_asset = $this->asset( 'admin-post' );
+            wp_enqueue_script( 'admin-post-js', PPB_DIR_URL . 'build/admin-post.js', $post_asset['dependencies'], $post_asset['version'], true );
             wp_enqueue_style( 'admin-post-css', PPB_DIR_URL . 'build/admin-post.css', [], PPB_VERSION );
 
             // The help page only.
             if ($screen === "print_page_page_ppb_demo_page") {
-                wp_enqueue_script( 'bpl-admin-dashboard-js', PPB_DIR_URL . 'build/admin-dashboard.js', [ 'react', 'react-dom', 'wp-util' ], PPB_VERSION, true );
+                $dashboard_asset = $this->asset( 'admin-dashboard' );
+                wp_enqueue_script( 'bpl-admin-dashboard-js', PPB_DIR_URL . 'build/admin-dashboard.js', array_unique( array_merge( $dashboard_asset['dependencies'], [ 'react', 'react-dom', 'wp-util' ] ) ), $dashboard_asset['version'], true );
                 wp_enqueue_style( 'bpl-admin-dashboard-css', PPB_DIR_URL . 'build/admin-dashboard.css', [], PPB_VERSION );
             }
 
         }
+    }
+
+    // Script dependencies + version from the build's .asset.php file.
+    private function asset( $name ) {
+        $file  = PPB_DIR_PATH . 'build/' . $name . '.asset.php';
+        $asset = file_exists( $file ) ? include $file : [];
+        return [
+            'dependencies' => isset( $asset['dependencies'] ) ? $asset['dependencies'] : [],
+            'version'      => isset( $asset['version'] ) ? $asset['version'] : PPB_VERSION,
+        ];
     }
 }
