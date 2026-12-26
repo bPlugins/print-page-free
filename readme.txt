@@ -75,7 +75,7 @@ The JavaScript and CSS in the plugin's `build` folder are compiled. The download
 
 The `src` folder holds the block, its editor settings and the Help & Demos page; `package.json`, `package-lock.json`, `webpack.config.js`, `babel.config.js` (adds the `print-page` text domain to the shared library strings) and `gulpfile.js` are the build setup, and `bin` holds the helper scripts. The plans and prices on the Pricing and Feature Comparison tabs are shipped in `src/bplugins-admin/utils/product.json` (refreshed with `npm run product-data`, which runs `bin/product-data.js`), so the page asks no server for them.
 
-To build the plugin yourself (Node.js 18 or newer):
+To build the plugin yourself (Node.js 20 or newer):
 
 1. Clone both repositories side by side in the same folder, for example `wp-content/plugins`:
    `git clone --branch v1.3.5 https://github.com/bPlugins/print-page-free.git`
@@ -98,13 +98,13 @@ The build is written to the `build` folder. bpl-tools needs no install of its ow
 
 = Other open-source libraries in the build =
 The `build` folder also contains these npm packages. Their exact versions are pinned in `package-lock.json`.
-* React Router (react-router-dom 7.9.4) – MIT – https://github.com/remix-run/react-router. Used only on the Help & Demos admin page (`build/admin-dashboard.js`) to switch between its tabs. It is not loaded in the block editor or on the front end.
+* React Router (react-router-dom 7.18.8, the newest version) – MIT – https://github.com/remix-run/react-router. Used only on the Help & Demos admin page (`build/admin-dashboard.js`) to switch between its tabs. It is not loaded in the block editor or on the front end.
 * Immer 10.1.3 – MIT – https://github.com/immerjs/immer. Used in the block editor (`build/index.js`) to update nested block settings. The bpl-tools editor controls use Immer 11.2.14, installed under the npm alias `immer-bpl-tools`. Immer is not loaded on the front end.
 
 = Why some libraries are not the newest version =
 Print Page 1.3.5 is built and tested with the versions below. The build is reproducible: the steps above give the same files as the download. We update a library in a release where we can test every block and setting with it.
 * Freemius Lite SDK: v2.3.4 is the newest version.
-* React Router 7.9.4 (newest: 7.18.8): npm lists security advisories for this version. They concern features Print Page does not use: server-side rendering, data loaders and actions, `redirect()`, and links or paths built from untrusted input. Print Page uses only the client-side `HashRouter`, with fixed tab paths written in the plugin, on a page that only administrators can open.
+* React Router: 7.18.8 is the newest version (`npm audit` reports no known vulnerabilities in the packages that ship).
 * Immer 10.1.3 (newest: 11.2.26): version 11 is a major release. npm lists no security advisories for 10.1.3. The bpl-tools controls already use Immer 11.
 * bpl-tools v2.3.1 (newest: v3.2.0): version 3 changes the shared editor controls and Help page components. Moving to it needs a full test of existing blocks and settings, so it is planned for a later release.
 
