@@ -6,7 +6,7 @@ export const printSection = (sectionSelector, isModal, isHeaderFooter, removeSel
 	if (!printTarget) return;
 
 	const printStyle = document.createElement('style');
-	printStyle.innerHTML = getPrintCSS(isHeaderFooter, removeSelectors, isLayout);
+	printStyle.textContent = getPrintCSS(isHeaderFooter, removeSelectors, isLayout);
 	document.head.appendChild(printStyle);
 
 	if (isModal) {
@@ -43,8 +43,16 @@ export const printSection = (sectionSelector, isModal, isHeaderFooter, removeSel
 export const applyPrintStyles = (isHeaderFooter, removeSelectors, isLayout) => {
 	const style = document.createElement('style');
 	style.id = 'ppb-print-styles';
-	style.innerHTML = getPrintCSS(isHeaderFooter, removeSelectors, isLayout)
+	style.textContent = getPrintCSS(isHeaderFooter, removeSelectors, isLayout)
 	document.head.appendChild(style);
+};
+
+// A "Remove Elements" selector is written into a <style> rule, so only real CSS selectors may pass:
+// nothing that could end the rule or the @media block ({ } ;), open a tag (<) or a comment.
+// Every valid selector (including > + ~ combinators, :not(), [attr], escaped classes) still works.
+const safeSelector = (s) => {
+	if (!s || /[{};<]|\/\*|\*\//.test(s)) return '';
+	try { document.querySelector(s); return s; } catch (e) { return ''; }
 };
 
 const getPrintCSS = (isHeaderFooter, removeSelectors, isLayout) => {
@@ -52,7 +60,7 @@ const getPrintCSS = (isHeaderFooter, removeSelectors, isLayout) => {
 	if (removeSelectors) {
 		const selectors = removeSelectors
 			.split(',')
-			.map(s => s.trim())
+			.map(s => safeSelector(s.trim()))
 			.filter(Boolean);
 		if (selectors.length > 0) {
 			removeCSS = selectors.map(sel => `${sel} { display: none !important; }`).join('\n');
