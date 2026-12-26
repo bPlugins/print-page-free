@@ -73,7 +73,7 @@ The JavaScript and CSS in the plugin's `build` folder are compiled. The download
 * Source for this release (1.3.5): https://github.com/bPlugins/print-page-free/tree/v1.3.5
 * Repository: https://github.com/bPlugins/print-page-free
 
-The `src` folder holds the block, its editor settings and the Help & Demos page; `package.json`, `package-lock.json`, `webpack.config.js` and `gulpfile.js` are the build setup. The plans and prices on the Pricing and Feature Comparison tabs are shipped in `src/bplugins-admin/utils/product.json` (refreshed with `npm run product-data`, which runs `bin/product-data.js`), so the page asks no server for them.
+The `src` folder holds the block, its editor settings and the Help & Demos page; `package.json`, `package-lock.json`, `webpack.config.js`, `babel.config.js` (adds the `print-page` text domain to the shared library strings) and `gulpfile.js` are the build setup, and `bin` holds the helper scripts. The plans and prices on the Pricing and Feature Comparison tabs are shipped in `src/bplugins-admin/utils/product.json` (refreshed with `npm run product-data`, which runs `bin/product-data.js`), so the page asks no server for them.
 
 To build the plugin yourself (Node.js 18 or newer):
 
