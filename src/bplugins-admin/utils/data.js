@@ -199,9 +199,15 @@ export const welcomeInfo = (adminUrl) => ({
 	changelogs: [
 		{
 			type: 'update',
-			version: '1.3.5 - 17 Dec, 2026',
+			version: '1.3.5 - 26 Dec, 2026',
 			list: [
-				'Removed: The Black Friday deal page, the offer card and the Plugins-page deal link (the sale has ended).'
+				'Security: The shortcode shows only Print Page buttons and no longer fails without an id; "Remove Elements" selectors are checked before printing.',
+				'Privacy: The Help page asks no bPlugins server (plans and prices ship with the plugin), and the style previews ship with the plugin.',
+				'Changed: The Help page and readme describe free and Pro features correctly; no Pro badge or Pro-only switches in the free editor.',
+				'Fixed: Uninstalling keeps the shared posts and settings while Print Page Pro is installed.',
+				'Improved: Smaller editor styles, every text uses the print-page text domain, and the translation template is up to date.',
+				'Updated: Freemius Lite SDK 2.3.4 (Print Page\'s own copy) and React Router 7.18.8. Requires PHP 7.4; tested up to WordPress 7.2.',
+				'Removed: The ended Black Friday deal page and offer card, plugins closed on WordPress.org from Our Plugins, and empty translation files.'
 			],
 		},
 		{
