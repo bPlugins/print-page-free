@@ -6,7 +6,7 @@
  * Version: 1.3.5
  * Author: bPlugins
  * Author URI: https://bplugins.com
- * License: GPLv3
+ * License: GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: print-page
  * Requires at least: 6.5
