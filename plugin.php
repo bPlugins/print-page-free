@@ -11,7 +11,7 @@
  * Text Domain: print-page
  * Requires at least: 6.5
  * Tested up to: 7.0
- * Requires PHP: 7.1
+ * Requires PHP: 7.4
  */
 
 // ABS PATH
