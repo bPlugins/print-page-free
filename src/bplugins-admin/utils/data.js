@@ -8,7 +8,7 @@ export const dashboardInfo = (info) => {
 	return {
 		name: 'Print Page Block',
 		displayName: 'Print Page Block - Print Full Page or Specific Section',
-		description: 'Add a customizable print button to your page. You can print a full page or a specific section, include an icon or text, and control layout options like headers, footers, and styles.',
+		description: 'Add a customizable print button to your page. You can print a full page or a specific section, and choose the button style, icon and colors.',
 		slug,
 		version,
 		deleteDataOnUninstall,
@@ -144,7 +144,7 @@ export const welcomeInfo = (adminUrl) => ({
 					{
 						num: 3,
 						title: 'Configure Button Styles',
-						body: 'Select button text, display icon, configure color customization, borders, padding, and alignment in the block sidebar. Publish your page.'
+						body: 'Choose a button style, icon, colors, hover colors and alignment in the block sidebar. Publish your page.'
 					}
 				]
 			},
@@ -162,7 +162,7 @@ export const welcomeInfo = (adminUrl) => ({
 					{
 						num: 2,
 						title: 'Configure Options',
-						body: 'Set up custom print targets, specify elements to remove, select colors, and click <strong>Publish</strong>.'
+						body: 'Choose what to print (the full page or a section), pick the colors, and click <strong>Publish</strong>.'
 					},
 					{
 						num: 3,
@@ -259,6 +259,6 @@ export const welcomeInfo = (adminUrl) => ({
 		'Advanced Button Typography',
 		'Responsive Padding & Spacing',
 		'Dashed, Dotted & Double Borders',
-		'Button Shadow & Hover Effects'
+		'Custom Shadow & Hover Shadow Controls' // free styles already have preset shadows and hover effects
 	]
 })

@@ -40,6 +40,9 @@ const FREE_FEATURES = [
 // All 10 button styles are in free as well (Pro has the same 10), so they are not a Pro feature.
 const PRO_FIXES = {
 	'10 Exclusive Pro Button Styles': 'Custom Icon Upload',
+	// Free styles already have preset shadows and hover effects; Pro adds the controls.
+	'Button Shadow & Hover Effects': 'Custom Shadow & Hover Shadow Controls',
+	'Button Shadow &amp; Hover Effects': 'Custom Shadow &amp; Hover Shadow Controls',
 };
 
 const honestFeatures = ( plans ) => {
