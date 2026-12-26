@@ -259,11 +259,29 @@ if (!class_exists('PRINTPAGE_FreemiusLiteAdmin')) {
 			register_deactivation_hook($this->plugin_file, [$this, 'on_deactivate']);
 		}
 
+		/**
+		 * Print Page: the "confirm your email" notice shows only on the Dashboard, the Plugins screen and
+		 * the plugin's own screens, not on every admin page.
+		 */
+		private function on_notice_screen(): bool
+		{
+			$s = function_exists('get_current_screen') ? get_current_screen() : null;
+			if (!$s) {
+				return false;
+			}
+			if (in_array($s->base, ['dashboard', 'plugins'], true)) {
+				return true;
+			}
+			$menu = (string) (((array) ($this->config->menu ?? []))['slug'] ?? '');
+			parse_str((string) wp_parse_url($menu, PHP_URL_QUERY), $query);
+			return !empty($query['post_type']) && $query['post_type'] === $s->post_type;
+		}
+
 		/* ----- admin notice ----- */
 
 		public function notice(): void
 		{
-			if (!$this->has_pending_notice() || !current_user_can('manage_options')) {
+			if (!$this->has_pending_notice() || !current_user_can('manage_options') || !$this->on_notice_screen()) {
 				return;
 			}
 			$n = $this->accounts()['admin_notices'][$this->config->slug]['activation_pending'] ?? [];
@@ -484,7 +502,7 @@ if (!class_exists('PRINTPAGE_FreemiusLiteAdmin')) {
 			$url = plugin_dir_url(__DIR__);
 			$ver = PRINTPAGE_BPluginsFSLite::VERSION;
 
-			if ($this->has_pending_notice() && current_user_can('manage_options')) {
+			if ($this->has_pending_notice() && current_user_can('manage_options') && $this->on_notice_screen()) {
 				$handle = 'printpage-fs-lite-admin-notice-' . $ver;
 				wp_enqueue_script($handle, $url . 'build/admin-notice.js', ['react', 'react-dom', 'wp-util'], $ver, true);
 				wp_add_inline_script($handle, $this->handler_call('printpageFsLiteNoticeHandler'));

@@ -23,7 +23,12 @@
  *   the SDK copy before 1.3.5 did, so a site keeps the same anonymous id;
  * - translates the "Opt In" / "Opt Out" links with the plugin's text domain;
  * - sends Skip to a working page even when it is clicked before the opt-in
- *   screen has loaded its settings (it went to "undefinedplugins.php").
+ *   screen has loaded its settings (it went to "undefinedplugins.php");
+ * - shows the "confirm your email" notice (and loads its script) only on the
+ *   Dashboard, the Plugins screen and the plugin's own screens, not on every
+ *   admin page;
+ * - drops the unused premium licence-modal CSS rules (.fs-premium) and gives
+ *   the loader animation a prefixed @keyframes name.
  *
  * Usage (on a fresh, unscoped copy of the release, e.g. after an SDK update):
  *   node bin/scope-fs-lite.js vendor/freemius-lite printpage print-page
@@ -50,6 +55,8 @@ const files = {
 	uninstall: 'inc/Uninstall.php',
 	optin: 'build/opt-in-form.js',
 	notice: 'build/admin-notice.js',
+	css: 'build/style-opt-in-form.css',
+	cssRtl: 'build/style-opt-in-form-rtl.css',
 };
 const src = {};
 for ( const [ key, rel ] of Object.entries( files ) ) {
@@ -131,6 +138,54 @@ try {
 	// 4b. Skip clicked before the screen's info request has answered: the link was "undefinedplugins.php"
 	// (a 404). Without the admin URL it is now relative ("plugins.php" from wp-admin/admin.php).
 	sub( 'optin', /`\$\{(\w+)\?\.admin_url\}/g, '`${$1?.admin_url||""}', 'Skip link admin URL' );
+
+	// 4c. The "confirm your email" notice: only on the Dashboard, the Plugins screen and the plugin's
+	// own screens (the post type in the plugin's menu slug), not on every admin page.
+	sub(
+		'admin',
+		/(\r?\n)(\t*)\/\* ----- admin notice ----- \*\//,
+		( m, nl, indent ) =>
+			nl +
+			`${ indent }/**\n` +
+			`${ indent } * Print Page: the "confirm your email" notice shows only on the Dashboard, the Plugins screen and\n` +
+			`${ indent } * the plugin's own screens, not on every admin page.\n` +
+			`${ indent } */\n` +
+			`${ indent }private function on_notice_screen(): bool\n` +
+			`${ indent }{\n` +
+			`${ indent }\t$s = function_exists('get_current_screen') ? get_current_screen() : null;\n` +
+			`${ indent }\tif (!$s) {\n` +
+			`${ indent }\t\treturn false;\n` +
+			`${ indent }\t}\n` +
+			`${ indent }\tif (in_array($s->base, ['dashboard', 'plugins'], true)) {\n` +
+			`${ indent }\t\treturn true;\n` +
+			`${ indent }\t}\n` +
+			`${ indent }\t$menu = (string) (((array) ($this->config->menu ?? []))['slug'] ?? '');\n` +
+			`${ indent }\tparse_str((string) wp_parse_url($menu, PHP_URL_QUERY), $query);\n` +
+			`${ indent }\treturn !empty($query['post_type']) && $query['post_type'] === $s->post_type;\n` +
+			`${ indent }}\n\n` +
+			`${ indent }/* ----- admin notice ----- */`,
+		'notice screens (method)'
+	);
+	sub(
+		'admin',
+		/if \(!\$this->has_pending_notice\(\) \|\| !current_user_can\('manage_options'\)\) \{/,
+		"if (!$this->has_pending_notice() || !current_user_can('manage_options') || !$this->on_notice_screen()) {",
+		'notice screens (notice)'
+	);
+	sub(
+		'admin',
+		/if \(\$this->has_pending_notice\(\) && current_user_can\('manage_options'\)\) \{/,
+		"if ($this->has_pending_notice() && current_user_can('manage_options') && $this->on_notice_screen()) {",
+		'notice screens (script)'
+	);
+
+	// 4d. CSS: drop the premium licence-modal rules (no markup in the free SDK uses .fs-premium) and give
+	// the loader animation a prefixed @keyframes name.
+	for ( const key of [ 'css', 'cssRtl' ] ) {
+		sub( key, /\.fs-modal\.fs-modal-license-key-resend\.fs-premium[^{}]*\{[^{}]*\}/g, '', '.fs-premium rules', 3 );
+		sub( key, /@media\([^)]*\)\{\}/g, '', 'empty @media', 1 );
+		sub( key, /\bbounce_ajaxLoader\b/g, `${ prefix }_bounce_ajaxLoader`, 'loader @keyframes', 2 );
+	}
 
 	// 5. Nothing shared may be left.
 	const left = [
