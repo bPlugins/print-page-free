@@ -1,6 +1,6 @@
 import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 
-import Welcome from '../../../../bpl-tools/Admin/Welcome';
+import Welcome from './Welcome';
 import Demos from '../../../../bpl-tools/Admin/Demos';
 // The Base components render plan data shipped with the plugin (utils/product.json, refreshed by
 // bin/product-data.js): nothing is requested from api.bplugins.com, and buy buttons open the
