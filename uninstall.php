@@ -25,6 +25,13 @@ foreach ( get_plugins() as $print_page_block_file => $print_page_block_data ) {
 	}
 }
 
+// Remove the usage-data opt-in record of the free plugin (Freemius Lite). Pro uses the full
+// Freemius SDK with its own records, so this runs whether Pro is installed or not.
+require_once __DIR__ . '/vendor/freemius-lite/inc/Uninstall.php';
+if ( function_exists( 'printpage_fs_lite_uninstall' ) ) {
+	printpage_fs_lite_uninstall( 'print-page' );
+}
+
 // Only delete data if user has enabled this setting
 if ( ! $print_page_block_pro_installed && get_option( 'ppb_delete_data_on_uninstall', false ) ) {
 	// Delete all print_page custom posts

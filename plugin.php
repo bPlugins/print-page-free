@@ -35,7 +35,7 @@ if ( function_exists( 'pp_fs' ) ) {
 
 				require_once PPB_DIR_PATH . 'vendor/freemius-lite/start.php';
 	
-				$pp_fs = fs_lite_dynamic_init( [ 
+				$pp_fs = printpage_fs_lite_dynamic_init( [ 
                     'id'                  => '21137',
                     'slug'                => 'print-page',
                     'type'                => 'plugin',

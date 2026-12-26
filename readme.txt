@@ -61,7 +61,7 @@ After activation an administrator (the manage_options capability) is asked wheth
 * bPlugins: Terms https://bplugins.com/terms-of-service/ and Privacy Policy https://bplugins.com/privacy-policy/
 
 = WordPress.org images =
-The Help & Demos page and the opt-in screen show the plugin's icon and banner from ps.w.org (WordPress.org's plugin asset server). The administrator's browser loads them when one of these pages is opened; nothing is sent beyond the normal browser request. WordPress.org Privacy Policy: https://wordpress.org/about/privacy/
+The Help & Demos page shows the plugin's icon and banner from ps.w.org (WordPress.org's plugin asset server). The administrator's browser loads them when that page is opened; nothing is sent beyond the normal browser request. WordPress.org Privacy Policy: https://wordpress.org/about/privacy/
 
 = Freemius checkout, only when you click Buy =
 A Buy button on the Pricing or Feature Comparison tab opens the Freemius checkout (checkout.freemius.com) in a new tab. Nothing is sent before the click; what you enter there is handled by Freemius (Terms and Privacy Policy above).
@@ -89,6 +89,12 @@ The build is written to the `build` folder. bpl-tools needs no install of its ow
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
 * External Services: In this plugin the library requests nothing from bPlugins: product plans and prices are shipped with the plugin. A Buy button on the Pricing or Feature Comparison tab opens the Freemius checkout (checkout.freemius.com) in a new tab only when you click it. Library details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
+
+= Freemius Lite SDK =
+* Source / GitHub: https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.4 (tag v2.3.4, commit 357dd5ea43f2c8e42748d4004924e2c1f2297b68). The opt-in screen's compiled files in `vendor/freemius-lite/build` are built from its `src/opt-in` folder with `npm ci` and `npm run build`.
+* License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
+* Purpose: The optional usage-data opt-in described under External services. Nothing is sent unless the administrator clicks "Allow & Continue".
+* Print Page ships its own copy: `bin/scope-fs-lite.js` adds the `printpage` prefix to the SDK's classes, functions and scripts, so it never runs another plugin's copy of the SDK.
 
 
 = Printer icons =
