@@ -207,7 +207,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Privacy:** The Help page asks no bPlugins server (plans and prices ship with the plugin), and the style previews ship with the plugin.
 * **Changed:** The Help page and readme describe free and Pro features correctly; no Pro badge or Pro-only switches in the free editor.
 * **Fixed:** Uninstalling keeps the shared posts and settings while Print Page Pro is installed.
-* **Improved:** Smaller editor styles, every text uses the print-page text domain, and the translation template is up to date.
+* **Improved:** Smaller editor styles that no longer change other blocks, Print Page prefixes on its own script and CSS names, every text uses the print-page text domain, and the translation template is up to date.
 * **Updated:** Freemius Lite SDK 2.3.4 (Print Page's own copy) and React Router 7.18.8. Requires PHP 7.4; tested up to WordPress 7.2.
 * **Removed:** The ended Black Friday deal page and offer card, plugins closed on WordPress.org from Our Plugins, and empty translation files.
 
