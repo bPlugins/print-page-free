@@ -14,7 +14,7 @@ const Settings = ({ attributes, setAttributes, isPremium }) => {
 	const { alignment, buttonVariant = 'default' } = attributes || {};
 
 	// Help page Pricing tab, URL from PHP (includes/Init.php: admin_url()).
-	const pricingURL = window.ppbEditor?.pricingUrl || 'https://bplugins.com/products/print-page/pricing';
+	const pricingURL = window.printPageBlockEditor?.pricingUrl || 'https://bplugins.com/products/print-page/pricing';
 
 	return <>
 		<InspectorControls>
