@@ -10,7 +10,7 @@
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: print-page
  * Requires at least: 6.5
- * Tested up to: 7.0
+ * Tested up to: 7.2
  * Requires PHP: 7.4
  */
 

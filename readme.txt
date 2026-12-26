@@ -3,7 +3,7 @@ Contributors: bplugins, abuhayat, freemius, sojibislam9878
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, print page, print button, print section, Gutenberg block
 Requires at least: 6.5
-Tested up to: 7.0
+Tested up to: 7.2
 Stable tag: 1.3.5
 Requires PHP: 7.4
 License: GPLv3 or later
@@ -107,6 +107,9 @@ Print Page 1.3.5 is built and tested with the versions below. The build is repro
 * React Router: 7.18.8 is the newest version (`npm audit` reports no known vulnerabilities in the packages that ship).
 * Immer 10.1.3 (newest: 11.2.26): version 11 is a major release. npm lists no security advisories for 10.1.3. The bpl-tools controls already use Immer 11.
 * bpl-tools v2.3.1 (newest: v3.2.0): version 3 changes the shared editor controls and Help page components. Moving to it needs a full test of existing blocks and settings, so it is planned for a later release.
+
+= Style preview images =
+The 10 pictures shown when you choose a button style (`src/images/previews`, built to `build/images`) are screenshots of Print Page's own button styles, made by bPlugins and licensed with the plugin (GPLv3 or later). The printer icon in them is the Flat Color Icons printer credited below.
 
 = Printer icons =
 The printer icons you can pick for the button (src/utils/icons.js) are inline SVGs from these open-source icon sets:
