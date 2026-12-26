@@ -14,6 +14,10 @@ import Layout from './Layout';
 import { demoInfo, pricingInfo, welcomeInfo } from '../utils/data';
 import Settings from './Settings';
 
+// Plugins still open on WordPress.org (b-slider, advanced-post-block, html5-audio-player and
+// b-blocks were closed on 4 Dec 2026), so the page links no closed plugin.
+const openPlugins = ['3d-viewer', 'html5-video-player', 'pdf-poster', 'document-emberdder', 'advance-custom-html', 'b-carousel-block', 'embed-lottie-player'];
+
 const App = (props) => {
 	const { isPremium, adminUrl } = props;
 
@@ -32,7 +36,7 @@ const App = (props) => {
 
 				<Route path='settings' element={<Settings {...props} />} />
 
-				<Route path='our-plugins' element={<OurPlugins {...props} />} />
+				<Route path='our-plugins' element={<OurPlugins {...props} slugs={openPlugins} />} />
 
 				<Route path='*' element={<Navigate to='/welcome' replace />} />
 			</Route>
