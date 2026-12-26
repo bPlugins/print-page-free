@@ -27,7 +27,7 @@ This plugin is for you if you want to give the option to print a specific part o
 - **Beginner Friendly UI**: No technical knowledge required.
 
 = Pro Features =
-- **Enhanced Print Controls**: Unlock advanced print behaviors like modal print, page orientation, Header & Footer etc.
+- **Enhanced Print Controls**: Modal print, page orientation, header & footer options and more.
 - **Custom Icon Upload**: Upload and use your own print icon.
 - **Show / Hide Button Text**: Toggle button text visibility (except Floating Action variant).
 - **Advanced Typography Control**: Customize your button text with Google Fonts, letter spacing, line height, and font weight for a perfect look.
@@ -47,6 +47,24 @@ This plugin is for you if you want to give the option to print a specific part o
 
 * For installation help click on Installation Tab
 
+
+== External services ==
+
+The block and the print button on your pages never contact an outside server: printing runs in the visitor's browser. Only these admin parts of the plugin connect to outside services:
+
+= Usage data (bPlugins / Freemius), only if you opt in =
+After activation an administrator (the manage_options capability) is asked whether to share usage data. Nothing is sent unless the administrator clicks "Allow & Continue"; "Skip" sends nothing.
+
+* When the administrator clicks "Allow & Continue", the form sends their name and email, the site URL, site title and admin URL, and the WordPress, PHP and plugin versions to Freemius (wp.freemius.com) to create the account.
+* After opting in, the plugin tells bPlugins (api.bplugins.com, which passes it to Freemius) when it is activated or deactivated and when the sharing permission changes. It sends the site URL, site title, language, the WordPress, PHP, plugin and SDK versions and an anonymous site ID.
+* Freemius: Terms https://freemius.com/terms/ and Privacy Policy https://freemius.com/privacy/
+* bPlugins: Terms https://bplugins.com/terms-of-service/ and Privacy Policy https://bplugins.com/privacy-policy/
+
+= WordPress.org images =
+The Help & Demos page and the opt-in screen show the plugin's icon and banner from ps.w.org (WordPress.org's plugin asset server). The administrator's browser loads them when one of these pages is opened; nothing is sent beyond the normal browser request. WordPress.org Privacy Policy: https://wordpress.org/about/privacy/
+
+= Freemius checkout, only when you click Buy =
+A Buy button on the Pricing or Feature Comparison tab opens the Freemius checkout (checkout.freemius.com) in a new tab. Nothing is sent before the click; what you enter there is handled by Freemius (Terms and Privacy Policy above).
 
 == Source Code ==
 
