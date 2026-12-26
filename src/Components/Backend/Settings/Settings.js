@@ -31,7 +31,7 @@ const Settings = ({ attributes, setAttributes, isPremium, siteURL }) => {
 
 
 		<BlockControls>
-			<AlignmentToolbar value={alignment} onChange={val => setAttributes({ alignment: val })} describedBy={__('Print Button Alignment')} alignmentControls={[
+			<AlignmentToolbar value={alignment} onChange={val => setAttributes({ alignment: val })} describedBy={__('Print Button Alignment', 'print-page')} alignmentControls={[
 				{ title: __('Print Button in left', 'print-page'), align: 'left', icon: 'align-left' },
 				{ title: __('Print Button in center', 'print-page'), align: 'center', icon: 'align-center' },
 				{ title: __('Print Button in right', 'print-page'), align: 'right', icon: 'align-right' }

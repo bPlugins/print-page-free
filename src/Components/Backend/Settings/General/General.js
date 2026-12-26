@@ -66,7 +66,7 @@ const General = ({ attributes, setAttributes, pricingURL }) => {
                 <small>{__('It will be good print! if you print the content section', 'print-page')}</small>
 
                 {isPrintSection && <>
-                    <Label>{__('Section Selector:')}</Label>
+                    <Label>{__('Section Selector:', 'print-page')}</Label>
                     <TextControl value={sectionSelector} onChange={val => setAttributes({ sectionSelector: val })} />
                     <small>{__('Enter html selector. Ex: #id .class', 'print-page')}</small>
 
