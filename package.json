@@ -19,7 +19,7 @@
 		"make-zip": "npm run build && (npm run i18n || node -e \"console.log('i18n failed')\") && gulp bundle && gulp zip && node -e \"const fs = require('fs'); const rm = () => { try { fs.rmSync('bundled', { recursive: true, force: true }); } catch (e) { if (e.code === 'EPERM') { setTimeout(rm, 100); } else { throw e; } } }; rm();\""
 	},
 	"author": "Md. Shamim Islam",
-	"license": "ISC",
+	"license": "GPL-3.0-or-later",
 	"devDependencies": {
 		"@wordpress/scripts": "^27.9.0",
 		"eslint-webpack-plugin": "^4.2.0",
