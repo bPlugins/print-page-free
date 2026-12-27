@@ -1,13 +1,15 @@
+import { __ } from '@wordpress/i18n';
+
 import './post.scss';
 
-window.copyBPlAdminShortcode = id => {
-	var input = document.querySelector('#bPlAdminShortcode-' + id + ' input');
-	var tooltip = document.querySelector('#bPlAdminShortcode-' + id + ' .tooltip');
+window.printPageBlockCopyShortcode = id => {
+	var input = document.querySelector('#printPageShortcodeCopy-' + id + ' input');
+	var tooltip = document.querySelector('#printPageShortcodeCopy-' + id + ' .tooltip');
 	input.select();
 	input.setSelectionRange(0, 30);
 	document.execCommand('copy');
-	tooltip.innerHTML = wp.i18n.__('Copied Successfully!', 'advanced-post-block');
+	tooltip.textContent = __('Copied Successfully!', 'print-page');
 	setTimeout(() => {
-		tooltip.innerHTML = wp.i18n.__('Copy To Clipboard', 'advanced-post-block');
+		tooltip.textContent = __('Copy To Clipboard', 'print-page');
 	}, 1500);
 }

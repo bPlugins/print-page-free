@@ -1,9 +1,5 @@
 $primaryColor: #4527a4;
 
-.dashicons {
-	font-family: dashicons !important;
-}
-
 .wp-block-ppb-print-page {
 	* {
 		box-sizing: border-box;
@@ -27,9 +23,6 @@ $primaryColor: #4527a4;
 				outline: 0;
 			}
 
-			.hideIcon {
-				display: none;
-			}
 	
 			img {
 				width: auto;

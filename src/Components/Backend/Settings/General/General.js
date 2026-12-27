@@ -2,7 +2,7 @@ import { __, sprintf } from '@wordpress/i18n';
 import { PanelBody, ToggleControl, TextControl, SelectControl } from '@wordpress/components';
 import { Label, BtnGroup, Notice } from '../../../../../../bpl-tools/Components';
 import { iconTypes, defaultIcons, variantOptions } from '../../../../utils/options';
-import { PremiumBadge, PremiumPanel } from "../../../../../../bpl-tools/ProControls";
+import { PremiumPanel } from "../../../../../../bpl-tools/ProControls";
 import { variantSwitch } from '../../../../utils/functions';
 
 
@@ -66,7 +66,7 @@ const General = ({ attributes, setAttributes, pricingURL }) => {
                 <small>{__('It will be good print! if you print the content section', 'print-page')}</small>
 
                 {isPrintSection && <>
-                    <Label>{__('Section Selector:')}</Label>
+                    <Label>{__('Section Selector:', 'print-page')}</Label>
                     <TextControl value={sectionSelector} onChange={val => setAttributes({ sectionSelector: val })} />
                     <small>{__('Enter html selector. Ex: #id .class', 'print-page')}</small>
 
@@ -77,10 +77,7 @@ const General = ({ attributes, setAttributes, pricingURL }) => {
             </PanelBody>
 
             <PanelBody className="bPlPanelBody" initialOpen={false}
-                title={<>
-                    {__('Advanced Print Options', 'print-page')}
-                    <PremiumBadge />
-                </>}
+                title={__('Advanced Print Options', 'print-page')}
             >
                 <PremiumPanel
                     title={__('Advanced Print Options', 'print-page')}
@@ -95,7 +92,10 @@ const General = ({ attributes, setAttributes, pricingURL }) => {
                 <ToggleControl label={__('Show Icon', 'print-page')} checked={isIcon} onChange={val => setAttributes({ isIcon: val })} />
 
                 {isIcon && <>
-                    <BtnGroup label={__('Icon Type', 'print-page')} value={icon.type} onChange={val => setAttributes({ icon: { ...icon, type: val } })} options={iconTypes} />
+                    {/* The URL icon is a Pro setting. The type switch shows only on a block saved with a URL icon, so it can go back to a default icon; the saved icon still displays (Icon.js). */}
+                    {'url' === icon.type && (
+                        <BtnGroup label={__('Icon Type', 'print-page')} value={icon.type} onChange={val => setAttributes({ icon: { ...icon, type: val } })} options={iconTypes} />
+                    )}
 
                     {'url' !== icon.type && (
                         <BtnGroup

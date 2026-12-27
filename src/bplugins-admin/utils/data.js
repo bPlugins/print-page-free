@@ -3,18 +3,14 @@ import { gutenbergTabIcon, shortcodeTabIcon, elementorTabIcon } from "./icons";
 const slug = 'print-page';
 
 export const dashboardInfo = (info) => {
-	const { version, isPremium, hasPro, deleteDataOnUninstall, uninstallNonce, adminUrl = '' } = info;
-
-	const proSuffix = isPremium ? ' Pro' : '';
+	const { version, deleteDataOnUninstall, uninstallNonce, adminUrl = '' } = info;
 
 	return {
-		name: `Print Page Block${proSuffix}`,
-		displayName: `Print Page Block${proSuffix} - Print Full Page or Specific Section`,
-		description: 'Add a customizable print button to your page. You can print a full page or a specific section, include an icon or text, and control layout options like headers, footers, and styles.',
+		name: 'Print Page Block',
+		displayName: 'Print Page Block - Print Full Page or Specific Section',
+		description: 'Add a customizable print button to your page. You can print a full page or a specific section, and choose the button style, icon and colors.',
 		slug,
 		version,
-		isPremium,
-		hasPro,
 		deleteDataOnUninstall,
 		uninstallNonce,
 		adminUrl,
@@ -22,7 +18,7 @@ export const dashboardInfo = (info) => {
 		media: {
 			logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
 			banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-			thumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}.png`,
+			thumbnail: `https://ps.w.org/${slug}/assets/icon-256x256.png`, // the plugin's own WordPress.org icon (no request to bplugins.com)
 		},
 		pages: {
 			org: `https://wordpress.org/plugins/${slug}/`,
@@ -125,7 +121,7 @@ export const pricingInfo = {
 }
 
 export const welcomeInfo = (adminUrl) => ({
-	keywords: ['Print Page', 'Gutenberg Block', 'Shortcode', 'Layout Customization', 'Section Print'],
+	keywords: ['Print Page', 'Gutenberg Block', 'Shortcode', '10 Button Styles', 'Section Print'],
 	keywordsLabel: 'Features',
 	gettingStarted: {
 		tabs: [
@@ -148,7 +144,7 @@ export const welcomeInfo = (adminUrl) => ({
 					{
 						num: 3,
 						title: 'Configure Button Styles',
-						body: 'Select button text, display icon, configure color customization, borders, padding, and alignment in the block sidebar. Publish your page.'
+						body: 'Choose a button style, icon, colors, hover colors and alignment in the block sidebar. Publish your page.'
 					}
 				]
 			},
@@ -166,7 +162,7 @@ export const welcomeInfo = (adminUrl) => ({
 					{
 						num: 2,
 						title: 'Configure Options',
-						body: 'Set up custom print targets, specify elements to remove, select colors, and click <strong>Publish</strong>.'
+						body: 'Choose what to print (the full page or a section), pick the colors, and click <strong>Publish</strong>.'
 					},
 					{
 						num: 3,
@@ -202,35 +198,40 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
-			type: 'new',
-			version: '1.3.2 - 13 Jul, 2026',
-			list: ['Added: Elementor getting started instructions.'],
-		},
-		{
 			type: 'update',
-			version: '1.3.1 - 14 Jun, 2026',
+			version: '1.3.5 - 26 Dec, 2026',
 			list: [
-				'Updated: Modernized the admin settings dashboard layout.'
-			]
+				'Security: The shortcode shows only Print Page buttons and no longer fails without an id; "Remove Elements" selectors are checked before printing.',
+				'Privacy: The Help page asks no bPlugins server (plans and prices ship with the plugin), and the style previews ship with the plugin.',
+				'Changed: The Help page and readme describe free and Pro features correctly; no Pro badge or Pro-only switches in the free editor. With Print Page Pro active, the free plugin stays idle and no longer switches Pro off. The Opt In / Opt Out link on the Plugins screen works with one click, without a pop-up.',
+				'Fixed: Uninstalling keeps the shared posts and settings while Print Page Pro is installed. The Retro and 3D Effect styles now apply their shadow spread (buttons saved before keep their look).',
+				'Improved: Smaller editor and Help page styles with no unused CSS, the usage-data email notice only on Print Page screens, Print Page prefixes on its own script and CSS names, every translatable text uses the print-page text domain and is translated on the Help and button list screens too, and the translation template is up to date.',
+				'Updated: Freemius Lite SDK 2.3.4 (Print Page\'s own copy), React Router 7.18.8 and Immer 11.2.26. Requires PHP 7.4; tested up to WordPress 7.2.',
+				'Removed: The ended Black Friday deal page and offer card, plugins closed on WordPress.org from Our Plugins, and empty translation files.'
+			],
 		},
 		{
 			type: 'new',
-			version: '1.3.0 - 02 Jun, 2026',
+			version: '1.3.4 - 2 Dec, 2026',
 			list: [
-				'Added: Added uninstall data clean-up option in the admin settings dashboard to wipe plugin configurations on deletion.',
-				'Added: Added uninstall.php script to securely remove all custom post types and options if the cleanup setting is enabled.',
-				'Added: Added Gulp task configurations (gulpfile.js and package.json) to automate cross-platform release packaging.',
-				'Updated: Redesigned the shortcode copy-to-clipboard UI column in the print CPT admin table for a better user experience.',
-				'Updated: Migrated PHP class controllers directly under the includes/ directory and refactored code to use namespace PrintPage to comply with standard coding guidelines.',
-				'Improved: Unlocked previously locked pro fields in the Gutenberg editor and introduced a clean, non-intrusive notices UI to display premium feature requirements.',
-				'Fixed: Fixed multiple security issues flagged by WordPress Plugin Check (PCP), including direct access checks (ABSPATH), wp_unslash sanitization for AJAX, and translation string escaping for wp_die.'
-			]
+				'Added: Black Friday deal page (free sites only, while the sale runs) with live sale prices, a countdown and checkout with the coupon applied.',
+				'Updated: The offer card and the Plugins-page link open the deal page; the sale runs until 7 December 2026.',
+				'Improved: Smaller editor script.'
+			],
+		},
+		{
+			type: 'new',
+			version: '1.3.3 - 17 Nov, 2026',
+			list: [
+				'Added: Black Friday & Cyber Monday campaign banner with dismiss controls.',
+				'Improved: Admin dashboard user experience and action links.'
+			],
 		}
 	],
-	changelogsLimit: 5,
+	changelogsLimit: 3, // the latest 3 versions; "View More Changelogs" opens the full list on WordPress.org
 	changelogsReadMoreLabel: 'View More Changelogs',
 	proFeatures: [
-		'10 Exclusive Pro Button Styles',
+		'Custom Icon Upload', // the 10 button styles are free too, so they are not listed as Pro
 		'Advanced Print Options & Layouts',
 		'Elegant Modal-Based Print Preview',
 		'Enhanced Print Controls',
@@ -239,8 +240,6 @@ export const welcomeInfo = (adminUrl) => ({
 		'Advanced Button Typography',
 		'Responsive Padding & Spacing',
 		'Dashed, Dotted & Double Borders',
-		'Button Shadow & Hover Effects'
+		'Custom Shadow & Hover Shadow Controls' // free styles already have preset shadows and hover effects
 	]
 })
-
-

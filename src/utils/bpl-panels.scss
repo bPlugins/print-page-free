@@ -1,0 +1,513 @@
+// Editor panel styles for Print Page's block sidebar.
+// A copy of bpl-tools v2.3.1 Components/style.scss (GPL-2.0-or-later, https://github.com/bPlugins/bpl-tools),
+// without the rules Print Page never uses: block icon colour, "now editing" outline, inspector info and
+// sale note, auto-width tabs, toolbar, help tooltip, date-time picker, repeater item buttons, help/rate
+// links, flex helpers, custom popover, and 39 of the 43 spacing classes. Rules that bpl-tools applies to the
+// whole editor are limited to Print Page's own panels and block. The shared library stays unchanged.
+
+$primaryColor: #146EF5;
+$primaryColor100: #e7f0fe;
+$primaryColor200: #b6d2fc;
+$primaryColor300: #85b4fa;
+$primaryColor400: #5495f8;
+$primaryColor500: #2377f6;
+$primaryColor600: #095edc;
+$primaryColor700: #0749ab;
+$primaryColor800: #05347a;
+$primaryColor900: #031f49;
+$primaryColor1000: #010a18;
+$secondaryColor: #FF7A00;
+$titleColor: #070127;
+$contentColor: #485781;
+
+// Full-width alignment for this block only (bpl-tools sets it on every block in the editor).
+.wp-block-ppb-print-page[data-align='full'] {
+	max-width: 100% !important;
+}
+
+// Spacing utilities used by Print Page (bpl-tools makes 43; only these four are used, mt20 + mb5 by its Label),
+// limited to Print Page's sidebar panels and popovers. :where() keeps the original specificity.
+:where(.bPlTabPanel, .bPlPanelBody, .bPlDropdownPopover) .mt10 {
+	margin-top: 10px !important;
+}
+
+:where(.bPlTabPanel, .bPlPanelBody, .bPlDropdownPopover) .mt15 {
+	margin-top: 15px !important;
+}
+
+:where(.bPlTabPanel, .bPlPanelBody, .bPlDropdownPopover) .mt20 {
+	margin-top: 20px !important;
+}
+
+:where(.bPlTabPanel, .bPlPanelBody, .bPlDropdownPopover) .mb5 {
+	margin-bottom: 5px !important;
+}
+
+// Tab Panel
+.bPlTabPanel {
+	.components-tab-panel__tabs {
+		display: flex;
+		justify-content: space-between;
+
+		button {
+			// font-size: 16px;
+			color: $primaryColor;
+			width: 50%;
+			border-bottom: 3px solid #0000;
+
+			&:hover,
+			&:focus {
+				color: $primaryColor;
+				box-shadow: none;
+			}
+		}
+
+		.activeTab {
+			font-weight: bold;
+			background-color: rgba($primaryColor, 0.15);
+			border-bottom: 3px solid $secondaryColor;
+		}
+	}
+}
+
+:where(.bPlTabPanel, .bPlPanelBody, .bPlDropdownPopover) .components-button.has-icon .dashicon {
+	margin: 0;
+}
+
+// Dropdown
+.bPlDropdown {
+	.dashicon {
+		margin-right: 0 !important;
+	}
+}
+
+.bPlDropdownPopover {
+	min-width: 280px;
+	height: auto;
+	box-sizing: border-box;
+	z-index: 9999;
+
+	.components-popover__content {
+		min-width: 280px;
+		margin-right: -35px !important;
+		margin-top: -8px;
+		border: none;
+		box-sizing: border-box;
+		box-shadow: 0 3px 15px 0 $primaryColor400;
+		border-radius: 5px;
+	}
+
+	.dashicon {
+		margin-right: 0 !important;
+	}
+}
+
+// Panel Body
+.bPlPanelBody,
+.bPlDropdownPopover .components-popover__content {
+	label {
+		font-size: 13px !important;
+		font-weight: 400 !important;
+		text-transform: unset !important;
+		display: flex;
+		align-items: center;
+		gap: 6px;
+	}
+
+	.components-notice {
+		margin: 0;
+
+		&.is-dismissible {
+			position: relative;
+			padding-right: 36px;
+
+			.components-notice__dismiss {
+				position: absolute;
+				top: 0;
+				right: 0;
+			}
+		}
+
+		.components-notice__content {
+			margin: 0;
+		}
+	}
+
+	hr {
+		border-bottom: 1px solid #f0f0f0;
+		border-top: none;
+		margin: 20px 0;
+	}
+
+	&.components-panel__body .components-base-control__field {
+		padding: 0;
+	}
+
+	.components-input-control__input,
+	.components-select-control__input {
+		height: 36px !important;
+		min-height: 36px !important;
+	}
+
+	// Unit Control
+	.components-unit-control-wrapper .components-input-control__input {
+		height: 32px !important;
+		min-height: 32px !important;
+	}
+
+	.components-unit-control-wrapper .components-unit-control__select,
+	.components-input-control__suffix .components-unit-control__unit-label {
+		width: 25px !important;
+		height: 32px !important;
+		font-size: 11px !important;
+		text-align: center;
+		color: #fff !important;
+		background-color: $primaryColor !important;
+		height: 100%;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		margin: 0 !important;
+	}
+
+	// Checkbox Control
+	.components-checkbox-control {
+		.components-base-control__field {
+			display: flex;
+
+			.components-checkbox-control__input[type='checkbox'] {
+				border-radius: 4px;
+				border-color: $primaryColor;
+
+				&:checked {
+					background-color: $secondaryColor;
+					border-color: $primaryColor;
+				}
+
+				&:focus {
+					box-shadow:
+						0 0 0 2px #fff,
+						0 0 0 3.5px $primaryColor;
+				}
+			}
+
+			label {
+				margin-right: 0;
+			}
+		}
+	}
+
+	// Select Control
+	.components-base-control.css-wdf2ti-Wrapper {
+		margin-bottom: 0 !important;
+	}
+
+	// Toggle Control
+	.components-toggle-control {
+		label {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 4px;
+			margin-bottom: 3px;
+		}
+	}
+
+	.components-form-toggle {
+		.components-form-toggle__track {
+			border: 1px solid $primaryColor700;
+		}
+
+		&.is-checked .components-form-toggle__track {
+			background-color: $primaryColor;
+		}
+
+		.components-form-toggle__input:focus+.components-form-toggle__track {
+			box-shadow:
+				0 0 0 2px #fff,
+				0 0 0 3.5px $primaryColor800;
+		}
+
+		.components-form-toggle__thumb {
+			background-color: $primaryColor;
+			border-color: $primaryColor;
+		}
+
+		&.is-checked .components-form-toggle__thumb {
+			background-color: #fff;
+		}
+	}
+
+	// Range Control
+	.components-range-control__root {
+		align-items: center !important;
+
+		.css-19yq0mf-BeforeIconWrapper {
+			margin: 0 !important;
+		}
+
+		>span {
+			margin-top: 0;
+		}
+	}
+
+	.components-range-control__wrapper {
+		.components-range-control__track {
+			background-color: $primaryColor;
+		}
+
+		.css-5p7d2w-ThumbWrapper,
+		.components-range-control__thumb-wrapper {
+			width: 14px;
+			height: 14px;
+			margin-top: 8px;
+
+			>* {
+				background-color: $secondaryColor;
+				border: 1px solid $secondaryColor;
+
+				&::before {
+					background-color: $secondaryColor;
+				}
+			}
+		}
+
+		.components-range-control__tooltip {
+			background-color: $primaryColor;
+		}
+	}
+
+	// Radio Control
+	.components-radio-control__option {
+		margin-right: 15px;
+		margin-bottom: 0;
+
+		&:last-child {
+			margin-right: 0;
+		}
+
+		.components-radio-control__input[type='radio'] {
+			border: 1px solid $primaryColor;
+
+			&:checked {
+				background-color: $primaryColor;
+				border-color: $primaryColor;
+			}
+
+			&:focus {
+				box-shadow:
+					0 0 0 2px #fff,
+					0 0 0 3.5px $primaryColor;
+			}
+		}
+
+		label {
+			margin-right: 0;
+			margin-bottom: 1px;
+		}
+	}
+
+	// Gradient Control
+	.components-circular-option-picker {
+		.components-circular-option-picker__swatches {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin-right: 0;
+
+			.components-circular-option-picker__option-wrapper {
+				margin: 0 !important;
+			}
+		}
+
+		.components-custom-gradient-picker {
+			.components-custom-gradient-picker__gradient-bar {
+				margin-top: 5px;
+				margin-bottom: 5px;
+			}
+
+			.components-custom-gradient-picker__ui-line {
+				margin-bottom: 0;
+			}
+		}
+	}
+
+	// Input Control
+	.components-input-control {
+		height: auto;
+	}
+
+	// Date Picker
+	// Others
+	.components-base-control {
+		margin-bottom: 0 !important;
+
+		.components-base-control__field {
+			.components-toggle-group-control {
+				padding: 0 !important;
+				border-width: 1px !important;
+				border-color: $primaryColor !important;
+
+				&::before {
+					background: $primaryColor;
+				}
+
+				.components-toggle-group-control-option-base {
+
+					&[aria-pressed="true"],
+					&[aria-checked="true"] {
+						svg {
+							fill: #fff !important;
+						}
+
+						.dashicon {
+							color: #fff !important;
+						}
+
+						>* {
+							color: #fff !important;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	// Custom Components
+	// Labels
+	.bPlLabel,
+	.components-unit-control-wrapper label,
+	.components-input-control__label,
+	.components-number-control label,
+	.components-form-token-field__label {
+		// font-size: 14px;
+		// font-style: italic;
+		// font-weight: 500;
+		display: flex !important;
+		align-items: center;
+		gap: 6px;
+		padding-bottom: 0 !important;
+		margin-right: auto;
+		margin-bottom: 0;
+	}
+
+	.components-form-token-field__label {
+		margin-bottom: 8px !important;
+	}
+
+	// Reset Value
+	.bPlResetVal {
+		min-width: 20px !important;
+		height: 20px;
+		padding: 0 5px !important;
+
+		.dashicon {
+			width: 17px;
+			height: 17px;
+			font-size: 17px;
+		}
+	}
+
+	// Button Group
+	.bPlBtnGroup {
+
+		.components-button,
+		.is-primary {
+			>span {
+				display: flex;
+			}
+
+			border: 1px solid $primaryColor800;
+			box-shadow: none;
+			padding: 6px 10.5px;
+
+			&:hover {
+				color: #fff;
+				background-color: $secondaryColor;
+			}
+
+			.dashicon {
+				margin-left: 0;
+				margin-right: 0;
+			}
+
+			&.has-icon {
+				padding: 6px 9px;
+
+				&.is-small {
+					padding: 0 4px;
+				}
+			}
+		}
+
+		.is-primary {
+			color: #fff;
+			background-color: $primaryColor;
+
+			&:hover {
+				background-color: $primaryColor !important;
+			}
+
+			&:focus {
+				outline: 2px solid $primaryColor !important;
+			}
+		}
+
+		svg {
+			margin-right: 0 !important;
+		}
+	}
+
+	// Item Title
+	// Add Items
+	// Item Actions
+	// Help Button
+}
+
+.bPlPanelBody {
+	margin-top: 0 !important;
+
+	.components-panel__body-title {
+		transition: color .3s ease-in-out, background .3s ease-in-out;
+
+		&:hover {
+			color: $primaryColor;
+			background: rgba($primaryColor, 0.1);
+		}
+
+		button {
+			color: inherit;
+			display: inline-flex;
+			align-items: center;
+			gap: 5px;
+
+			&:focus,
+			&:hover,
+			&:active {
+				color: inherit;
+				border: none;
+				outline: 0;
+				box-shadow: none;
+			}
+
+			*:last-child:not(:first-child) {
+				margin-left: auto;
+			}
+		}
+	}
+
+	&.is-opened {
+		border: 1px solid $primaryColor;
+
+		>.components-panel__body-title {
+			color: $primaryColor;
+			background: rgba($primaryColor, 0.15);
+			border-bottom: 1px solid rgba($primaryColor, 0.5);
+
+			&:hover {
+				background: rgba($primaryColor, 0.1);
+			}
+		}
+	}
+
+}

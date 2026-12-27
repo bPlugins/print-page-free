@@ -6,7 +6,7 @@ export const printSection = (sectionSelector, isModal, isHeaderFooter, removeSel
 	if (!printTarget) return;
 
 	const printStyle = document.createElement('style');
-	printStyle.innerHTML = getPrintCSS(isHeaderFooter, removeSelectors, isLayout);
+	printStyle.textContent = getPrintCSS(isHeaderFooter, removeSelectors, isLayout);
 	document.head.appendChild(printStyle);
 
 	if (isModal) {
@@ -43,8 +43,16 @@ export const printSection = (sectionSelector, isModal, isHeaderFooter, removeSel
 export const applyPrintStyles = (isHeaderFooter, removeSelectors, isLayout) => {
 	const style = document.createElement('style');
 	style.id = 'ppb-print-styles';
-	style.innerHTML = getPrintCSS(isHeaderFooter, removeSelectors, isLayout)
+	style.textContent = getPrintCSS(isHeaderFooter, removeSelectors, isLayout)
 	document.head.appendChild(style);
+};
+
+// A "Remove Elements" selector is written into a <style> rule, so only real CSS selectors may pass:
+// nothing that could end the rule or the @media block ({ } ;), open a tag (<) or a comment.
+// Every valid selector (including > + ~ combinators, :not(), [attr], escaped classes) still works.
+const safeSelector = (s) => {
+	if (!s || /[{};<]|\/\*|\*\//.test(s)) return '';
+	try { document.querySelector(s); return s; } catch (e) { return ''; }
 };
 
 const getPrintCSS = (isHeaderFooter, removeSelectors, isLayout) => {
@@ -52,7 +60,7 @@ const getPrintCSS = (isHeaderFooter, removeSelectors, isLayout) => {
 	if (removeSelectors) {
 		const selectors = removeSelectors
 			.split(',')
-			.map(s => s.trim())
+			.map(s => safeSelector(s.trim()))
 			.filter(Boolean);
 		if (selectors.length > 0) {
 			removeCSS = selectors.map(sel => `${sel} { display: none !important; }`).join('\n');
@@ -168,8 +176,8 @@ export const variantSwitch = (buttonVariant = 'default', attributes = {}) => pro
 			draft['btnHoverColors'] = { color: '#fff', bg: '#a855f7' };
 			draft['btnPadding'] = { vertical: '12px', horizontal: '16px' };
 			draft['btnBorder'] = { width: '4px', style: 'solid', color: '#facc15', radius: '8px' };
-			draft['btnShadow'] = { hOffset: '0px', vOffset: '10px', blur: '15px', speed: '-3px', color: 'rgba(0, 0, 0, 0.1)' };
-			draft['hoverBtnShadow'] = { hOffset: '0px', vOffset: '20px', blur: '25px', speed: '-5px', color: 'rgba(0, 0, 0, 0.1)' };
+			draft['btnShadow'] = { hOffset: '0px', vOffset: '10px', blur: '15px', spreed: '-3px', color: 'rgba(0, 0, 0, 0.1)' };
+			draft['hoverBtnShadow'] = { hOffset: '0px', vOffset: '20px', blur: '25px', spreed: '-5px', color: 'rgba(0, 0, 0, 0.1)' };
 			break;
 
 		case 'brutalist':
@@ -188,8 +196,8 @@ export const variantSwitch = (buttonVariant = 'default', attributes = {}) => pro
 			draft['btnHoverColors'] = { color: '#fff', bg: '#16a34a' };
 			draft['btnPadding'] = { vertical: '12px', horizontal: '18px' };
 			draft['btnBorder'] = { radius: '8px' };
-			draft['btnShadow'] = { hOffset: '0px', vOffset: '10px', blur: '15px', speed: '-3px', color: 'rgba(34, 197, 94, 0.5)' };
-			draft['hoverBtnShadow'] = { hOffset: '0px', vOffset: '10px', blur: '10px', speed: '-5px', color: 'rgba(34, 197, 94, 0.5)' };
+			draft['btnShadow'] = { hOffset: '0px', vOffset: '10px', blur: '15px', spreed: '-3px', color: 'rgba(34, 197, 94, 0.5)' };
+			draft['hoverBtnShadow'] = { hOffset: '0px', vOffset: '10px', blur: '10px', spreed: '-5px', color: 'rgba(34, 197, 94, 0.5)' };
 			break;
 
 		case 'textHeavy':

@@ -33,8 +33,9 @@ const Style = ({ attributes, setAttributes }) => {
     }, '');
 
     const noticeMessage = sprintf(
-        /* translators: %s: list of formatted pro features */
-        __('%s are available in the Pro version.', 'print-page'),
+        // The free styles already set padding, borders and shadows; Pro adds the controls to customize them.
+        /* translators: %s: list of controls, e.g. "Padding, Border & Shadow" */
+        __('Custom %s controls are available in the Pro version.', 'print-page'),
         formattedFeatures
     );
 

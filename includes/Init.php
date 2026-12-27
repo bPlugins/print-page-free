@@ -15,6 +15,9 @@ class Init {
 
         register_block_type( PPB_DIR_PATH  . '/build' );
 
+        // The editor's Pro links point at the Help page's Pricing tab; the URL comes from WordPress (sub-folder installs, custom admin URLs).
+        wp_add_inline_script( 'ppb-print-page-editor-script', 'window.printPageBlockEditor = ' . wp_json_encode( [ 'pricingUrl' => admin_url( 'edit.php?post_type=print_page&page=ppb_demo_page#/pricing' ) ] ) . ';', 'before' );
+
         register_post_type('print_page', [
             'label' => 'Print Page Button',
             'labels' => [
