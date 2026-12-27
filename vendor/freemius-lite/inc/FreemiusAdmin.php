@@ -237,7 +237,7 @@ if (!class_exists('PRINTPAGE_FreemiusLiteAdmin')) {
 			add_filter("plugin_action_links_{$this->base_name}", [$this, 'opt_in_link']);
 			add_action('admin_init', [$this, 'maybe_redirect']);
 			add_action('admin_enqueue_scripts', [$this, 'enqueue']);
-			add_action('admin_footer', [$this, 'modal']);
+			add_action('admin_post_printpage_fs_lite_permissions_' . $this->config->id, [$this, 'permissions_link']);
 			add_action('admin_notices', [$this, 'notice']);
 
 			add_action('admin_menu', [$this, 'menu']);
@@ -260,17 +260,14 @@ if (!class_exists('PRINTPAGE_FreemiusLiteAdmin')) {
 		}
 
 		/**
-		 * Print Page: the "confirm your email" notice shows only on the Dashboard, the Plugins screen and
-		 * the plugin's own screens, not on every admin page.
+		 * Print Page: the "confirm your email" notice shows only on the plugin's own screens, not on
+		 * other admin pages.
 		 */
 		private function on_notice_screen(): bool
 		{
 			$s = function_exists('get_current_screen') ? get_current_screen() : null;
 			if (!$s) {
 				return false;
-			}
-			if (in_array($s->base, ['dashboard', 'plugins'], true)) {
-				return true;
 			}
 			$menu = (string) (((array) ($this->config->menu ?? []))['slug'] ?? '');
 			parse_str((string) wp_parse_url($menu, PHP_URL_QUERY), $query);
@@ -396,13 +393,15 @@ if (!class_exists('PRINTPAGE_FreemiusLiteAdmin')) {
 			$tracking = $this->all_tracking_allowed();
 			$this->marketing = (bool) $tracking;
 
-			// Only enable the modal (via slug class) when the user has truly
-			// opted in and has real install data.  If they skipped or never
-			// completed opt-in, let the link navigate to the full opt-in page.
-			$has_install = $this->has_install_data();
-			$cls = 'optInBtn' . ($has_install && null !== $tracking ? ' ' . $this->config->slug : '');
-
-			$url = admin_url('admin.php?page=' . $this->page_slug());
+			// Print Page: a plain link, no dialog. A site that opted in before switches its permissions with
+			// one click (permissions_link()); any other site goes to the opt-in screen.
+			$cls = 'printpageOptInBtn';
+			if ($this->has_install_data() && null !== $tracking) {
+				$action = 'printpage_fs_lite_permissions_' . $this->config->id;
+				$url = add_query_arg(['action' => $action, 'enable' => $this->marketing ? '0' : '1', '_wpnonce' => wp_create_nonce($action)], admin_url('admin-post.php'));
+			} else {
+				$url = admin_url('admin.php?page=' . $this->page_slug());
+			}
 			// Plain strings, like the rest of the opt-in UI: this file ships inside many plugins, and a
 			// text domain of its own would not match the plugin that bundles it.
 			$label = $this->marketing ? esc_html__('Opt Out', 'print-page') : esc_html__('Opt In', 'print-page');
@@ -446,19 +445,31 @@ if (!class_exists('PRINTPAGE_FreemiusLiteAdmin')) {
 			);
 		}
 
-		public function modal(): void
+		/**
+		 * Print Page: the Plugins screen "Opt In" / "Opt Out" link of a site that opted in before.
+		 * Switches the user and site permissions together. Opting out is saved on the site first, then the
+		 * bPlugins server is told; opting in again needs the server's answer (on failure: the opt-in screen).
+		 */
+		public function permissions_link(): void
 		{
-			$s = get_current_screen();
-			if (!$s || 'plugins' !== $s->base || !$this->has_install_data()) {
-				return;
+			if (!current_user_can('manage_options')) {
+				wp_die(esc_html__('Sorry, you are not allowed to change this setting.', 'print-page'), '', ['response' => 403]);
 			}
-			printf(
-				'<div id="%sOptInModal" data-slug="%s" data-nonce="%s" data-plugin-id="%s"></div>',
-				esc_attr($this->prefix),
-				esc_attr($this->config->slug),
-				esc_attr(wp_create_nonce(self::NONCE . '_' . $this->config->id)),
-				esc_attr($this->config->id)
-			);
+			check_admin_referer('printpage_fs_lite_permissions_' . $this->config->id);
+			$enable = isset($_GET['enable']) && '1' === sanitize_text_field(wp_unslash($_GET['enable']));
+			$api = new PRINTPAGE_Freemius_Lite();
+			$ok = true;
+			foreach (['user', 'site'] as $permission) {
+				$this->cached_accounts = null;
+				$result = $api->permission_update($this->accounts(), $this->config, ['permissions' => $permission, 'is_enabled' => $enable]);
+				if (!is_array($result) || empty($result['success'])) {
+					$ok = false;
+					break;
+				}
+			}
+			$this->cached_accounts = null;
+			wp_safe_redirect($ok ? admin_url('plugins.php') : admin_url('admin.php?page=' . $this->page_slug()));
+			exit;
 		}
 
 		/* ----- redirect ----- */
@@ -491,8 +502,8 @@ if (!class_exists('PRINTPAGE_FreemiusLiteAdmin')) {
 
 		/**
 		 * Loads the SDK scripts only where they are used: the notice script while an opt-in waits for
-		 * email confirmation, the opt-in script on this plugin's opt-in screen, and on the Plugins
-		 * screen only after an opt-in (for the permissions modal).
+		 * email confirmation (on Print Page's own screens), and the opt-in script on this plugin's
+		 * opt-in screen. Never on the Plugins screen (its Opt In / Opt Out link is a plain link).
 		 *
 		 * The handles carry the SDK version, so a plugin bundling another copy of the SDK keeps its own
 		 * scripts. Each inline call picks up the handler its own script has just defined.
@@ -509,7 +520,7 @@ if (!class_exists('PRINTPAGE_FreemiusLiteAdmin')) {
 			}
 
 			$page = 'admin_page_' . $this->page_slug();
-			if ($page !== $hook && !('plugins.php' === $hook && $this->has_install_data())) {
+			if ($page !== $hook) {
 				return;
 			}
 			$handle = 'printpage-fs-lite-opt-in-' . $ver;

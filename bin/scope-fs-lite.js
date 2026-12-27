@@ -25,10 +25,14 @@
  * - sends Skip to a working page even when it is clicked before the opt-in
  *   screen has loaded its settings (it went to "undefinedplugins.php");
  * - shows the "confirm your email" notice (and loads its script) only on the
- *   Dashboard, the Plugins screen and the plugin's own screens, not on every
- *   admin page;
- * - drops the unused premium licence-modal CSS rules (.fs-premium) and gives
- *   the loader animation a prefixed @keyframes name.
+ *   plugin's own screens, not on other admin pages;
+ * - makes the Plugins screen "Opt In" / "Opt Out" link a plain link: a site
+ *   that opted in before switches its permissions with one click (nonce +
+ *   manage_options, the SDK's own permission_update()), so the Plugins screen
+ *   loads no SDK script, style or dialog;
+ * - drops the CSS rules for the licence / subscription screens the free SDK
+ *   never shows, and gives the SDK's @keyframes and its link class prefixed
+ *   names.
  *
  * Usage (on a fresh, unscoped copy of the release, e.g. after an SDK update):
  *   node bin/scope-fs-lite.js vendor/freemius-lite printpage print-page
@@ -57,6 +61,8 @@ const files = {
 	notice: 'build/admin-notice.js',
 	css: 'build/style-opt-in-form.css',
 	cssRtl: 'build/style-opt-in-form-rtl.css',
+	cssForm: 'build/opt-in-form.css',
+	cssFormRtl: 'build/opt-in-form-rtl.css',
 };
 const src = {};
 for ( const [ key, rel ] of Object.entries( files ) ) {
@@ -139,25 +145,22 @@ try {
 	// (a 404). Without the admin URL it is now relative ("plugins.php" from wp-admin/admin.php).
 	sub( 'optin', /`\$\{(\w+)\?\.admin_url\}/g, '`${$1?.admin_url||""}', 'Skip link admin URL' );
 
-	// 4c. The "confirm your email" notice: only on the Dashboard, the Plugins screen and the plugin's
-	// own screens (the post type in the plugin's menu slug), not on every admin page.
+	// 4c. The "confirm your email" notice: only on the plugin's own screens (the post type in the
+	// plugin's menu slug), not on other admin pages.
 	sub(
 		'admin',
 		/(\r?\n)(\t*)\/\* ----- admin notice ----- \*\//,
 		( m, nl, indent ) =>
 			nl +
 			`${ indent }/**\n` +
-			`${ indent } * Print Page: the "confirm your email" notice shows only on the Dashboard, the Plugins screen and\n` +
-			`${ indent } * the plugin's own screens, not on every admin page.\n` +
+			`${ indent } * Print Page: the "confirm your email" notice shows only on the plugin's own screens, not on\n` +
+			`${ indent } * other admin pages.\n` +
 			`${ indent } */\n` +
 			`${ indent }private function on_notice_screen(): bool\n` +
 			`${ indent }{\n` +
 			`${ indent }\t$s = function_exists('get_current_screen') ? get_current_screen() : null;\n` +
 			`${ indent }\tif (!$s) {\n` +
 			`${ indent }\t\treturn false;\n` +
-			`${ indent }\t}\n` +
-			`${ indent }\tif (in_array($s->base, ['dashboard', 'plugins'], true)) {\n` +
-			`${ indent }\t\treturn true;\n` +
 			`${ indent }\t}\n` +
 			`${ indent }\t$menu = (string) (((array) ($this->config->menu ?? []))['slug'] ?? '');\n` +
 			`${ indent }\tparse_str((string) wp_parse_url($menu, PHP_URL_QUERY), $query);\n` +
@@ -179,13 +182,105 @@ try {
 		'notice screens (script)'
 	);
 
-	// 4d. CSS: drop the premium licence-modal rules (no markup in the free SDK uses .fs-premium) and give
-	// the loader animation a prefixed @keyframes name.
+	// 4d. CSS: drop the selectors for the licence, subscription and freemium-licensing screens (the free
+	// SDK has no markup for them: 0 hits for licen/subscription/freemium in opt-in-form.js), and give the
+	// SDK's two animations prefixed @keyframes names.
+	const unusedSelector = /licen|subscription|price-increase|freemium/;
 	for ( const key of [ 'css', 'cssRtl' ] ) {
-		sub( key, /\.fs-modal\.fs-modal-license-key-resend\.fs-premium[^{}]*\{[^{}]*\}/g, '', '.fs-premium rules', 3 );
+		let dropped = 0;
+		src[ key ] = src[ key ].replace( /([^{}@;]+)\{([^{}]*)\}/g, ( rule, selectors, body ) => {
+			const all = selectors.split( ',' );
+			const keep = all.filter( ( s ) => ! unusedSelector.test( s ) );
+			dropped += all.length - keep.length;
+			return keep.length ? `${ keep.join( ',' ) }{${ body }}` : '';
+		} );
+		if ( dropped < 30 ) {
+			throw new Error( `${ files[ key ] }: expected 30+ licence/subscription selectors, found ${ dropped }` );
+		}
+		total += dropped;
+		if ( unusedSelector.test( src[ key ] ) ) {
+			throw new Error( `${ files[ key ] }: licence/subscription CSS left` );
+		}
 		sub( key, /@media\([^)]*\)\{\}/g, '', 'empty @media', 1 );
 		sub( key, /\bbounce_ajaxLoader\b/g, `${ prefix }_bounce_ajaxLoader`, 'loader @keyframes', 2 );
 	}
+	for ( const key of [ 'cssForm', 'cssFormRtl' ] ) {
+		sub( key, /\bfs-lite-spin\b/g, `${ prefix }_fs_lite_spin`, 'spinner @keyframes', 2 );
+	}
+
+	// 4e. Plugins screen: the "Opt In" / "Opt Out" link becomes a plain link, so the Plugins screen loads
+	// no SDK script, style or dialog. A site that opted in before switches its permissions with one
+	// click: permissions_link() checks the nonce and manage_options and calls the SDK's own
+	// permission_update() for both groups (opting out is saved on the site first; opting in again needs
+	// the server's answer, and on failure the admin lands on the opt-in screen). Other sites go to the
+	// opt-in screen, as before. The link class gets a prefixed name.
+	const action = `${ prefix }_fs_lite_permissions_`;
+	sub(
+		'admin',
+		/(\t*)\/\/ Only enable the modal \(via slug class\)[^\n]*\r?\n[^\n]*\r?\n[^\n]*\r?\n\s*\$has_install = \$this->has_install_data\(\);\r?\n\s*\$cls = 'optInBtn'[^\n]*\r?\n\r?\n\s*\$url = admin_url\('admin\.php\?page=' \. \$this->page_slug\(\)\);/,
+		( m, i ) =>
+			`${ i }// Print Page: a plain link, no dialog. A site that opted in before switches its permissions with\n` +
+			`${ i }// one click (permissions_link()); any other site goes to the opt-in screen.\n` +
+			`${ i }$cls = '${ Pc }OptInBtn';\n` +
+			`${ i }if ($this->has_install_data() && null !== $tracking) {\n` +
+			`${ i }\t$action = '${ action }' . $this->config->id;\n` +
+			`${ i }\t$url = add_query_arg(['action' => $action, 'enable' => $this->marketing ? '0' : '1', '_wpnonce' => wp_create_nonce($action)], admin_url('admin-post.php'));\n` +
+			`${ i }} else {\n` +
+			`${ i }\t$url = admin_url('admin.php?page=' . $this->page_slug());\n` +
+			`${ i }}`,
+		'Plugins screen link'
+	);
+	sub(
+		'admin',
+		/add_action\('admin_footer', \[\$this, 'modal'\]\);/,
+		`add_action('admin_post_${ action }' . $this->config->id, [$this, 'permissions_link']);`,
+		'permissions link hook'
+	);
+	sub(
+		'admin',
+		/(\t*)public function modal\(\): void\r?\n\t*\{\r?\n[\s\S]*?\r?\n\t*\}\r?\n(?=\r?\n\t*\/\* ----- redirect ----- \*\/)/,
+		( m, i ) =>
+			`${ i }/**\n` +
+			`${ i } * Print Page: the Plugins screen "Opt In" / "Opt Out" link of a site that opted in before.\n` +
+			`${ i } * Switches the user and site permissions together. Opting out is saved on the site first, then the\n` +
+			`${ i } * bPlugins server is told; opting in again needs the server's answer (on failure: the opt-in screen).\n` +
+			`${ i } */\n` +
+			`${ i }public function permissions_link(): void\n` +
+			`${ i }{\n` +
+			`${ i }\tif (!current_user_can('manage_options')) {\n` +
+			`${ i }\t\twp_die(esc_html__('Sorry, you are not allowed to change this setting.', '${ domain }'), '', ['response' => 403]);\n` +
+			`${ i }\t}\n` +
+			`${ i }\tcheck_admin_referer('${ action }' . $this->config->id);\n` +
+			`${ i }\t$enable = isset($_GET['enable']) && '1' === sanitize_text_field(wp_unslash($_GET['enable']));\n` +
+			`${ i }\t$api = new ${ P }_Freemius_Lite();\n` +
+			`${ i }\t$ok = true;\n` +
+			`${ i }\tforeach (['user', 'site'] as $permission) {\n` +
+			`${ i }\t\t$this->cached_accounts = null;\n` +
+			`${ i }\t\t$result = $api->permission_update($this->accounts(), $this->config, ['permissions' => $permission, 'is_enabled' => $enable]);\n` +
+			`${ i }\t\tif (!is_array($result) || empty($result['success'])) {\n` +
+			`${ i }\t\t\t$ok = false;\n` +
+			`${ i }\t\t\tbreak;\n` +
+			`${ i }\t\t}\n` +
+			`${ i }\t}\n` +
+			`${ i }\t$this->cached_accounts = null;\n` +
+			`${ i }\twp_safe_redirect($ok ? admin_url('plugins.php') : admin_url('admin.php?page=' . $this->page_slug()));\n` +
+			`${ i }\texit;\n` +
+			`${ i }}\n`,
+		'modal() -> permissions_link()'
+	);
+	sub(
+		'admin',
+		/if \(\$page !== \$hook && !\('plugins\.php' === \$hook && \$this->has_install_data\(\)\)\) \{/,
+		'if ($page !== $hook) {',
+		'no SDK assets on the Plugins screen'
+	);
+	sub(
+		'admin',
+		/email confirmation, the opt-in script on this plugin's opt-in screen, and on the Plugins\r?\n(\t*) \* screen only after an opt-in \(for the permissions modal\)\./,
+		( m, i ) => `email confirmation (on Print Page's own screens), and the opt-in script on this plugin's\n${ i } * opt-in screen. Never on the Plugins screen (its Opt In / Opt Out link is a plain link).`,
+		'enqueue doc comment'
+	);
+	sub( 'optin', /`\.optInBtn\.\$\{/g, `\`.${ Pc }OptInBtn.\${`, 'link class (JS)' );
 
 	// 5. Nothing shared may be left.
 	const left = [
