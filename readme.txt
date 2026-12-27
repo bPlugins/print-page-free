@@ -70,12 +70,12 @@ A Buy button on the Pricing or Feature Comparison tab opens the Freemius checkou
 
 == Source Code ==
 
-The JavaScript and CSS in the plugin's `build` folder are compiled. The download holds only the compiled plugin. The human-readable source code is public on GitHub, where you can also report bugs and contribute:
+The JavaScript and CSS in the plugin's `build` folder, and the opt-in screen files in `vendor/freemius-lite/build`, are compiled. The download holds only the compiled plugin: the source code (`src`), the helper scripts (`bin`) and the build setup are not included. The human-readable source code is public on GitHub, where you can also report bugs and contribute:
 
 * Source for this release (1.3.5): https://github.com/bPlugins/print-page-free/tree/v1.3.5
 * Repository: https://github.com/bPlugins/print-page-free
 
-The `src` folder holds the block, its editor settings and the Help & Demos page; `package.json`, `package-lock.json`, `webpack.config.js`, `babel.config.js` (adds the `print-page` text domain to the shared library strings) and `gulpfile.js` are the build setup, and `bin` holds the helper scripts. The plans and prices on the Pricing and Feature Comparison tabs are shipped in `src/bplugins-admin/utils/product.json` (refreshed with `npm run product-data`, which runs `bin/product-data.js`), so the page asks no server for them.
+In the repository, the `src` folder holds the block, its editor settings and the Help & Demos page; `package.json`, `package-lock.json`, `webpack.config.js`, `babel.config.js` (adds the `print-page` text domain to the shared library strings) and `gulpfile.js` are the build setup, and `bin` holds the helper scripts. `npm run build` also runs `bin/drop-unused-css.js`, which removes the bpl-tools component styles Print Page never uses from the built CSS. The plans and prices on the Pricing and Feature Comparison tabs are shipped in `src/bplugins-admin/utils/product.json` (refreshed with `npm run product-data`, which runs `bin/product-data.js`), so the page asks no server for them.
 
 To build the plugin yourself (Node.js 20 or newer):
 
@@ -96,7 +96,7 @@ The build is written to the `build` folder. bpl-tools needs no install of its ow
 * Source / GitHub: https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.4 (tag v2.3.4, commit 357dd5ea43f2c8e42748d4004924e2c1f2297b68). The opt-in screen's compiled files in `vendor/freemius-lite/build` are built from its `src/opt-in` folder with `npm ci` and `npm run build`.
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: The optional usage-data opt-in described under External services. Nothing is sent unless the administrator clicks "Allow & Continue".
-* Print Page ships its own copy: `bin/scope-fs-lite.js` adds the `printpage` prefix to the SDK's classes, functions and scripts, so it never runs another plugin's copy of the SDK. The same script limits the "confirm your email" notice to the Dashboard, the Plugins screen and Print Page's own screens, and removes unused CSS.
+* Print Page ships its own copy: `bin/scope-fs-lite.js` adds the `printpage` prefix to the SDK's classes, functions and scripts, so it never runs another plugin's copy of the SDK. The same script makes the "Opt In" / "Opt Out" link on the Plugins screen a plain link (no SDK files load there), shows the "confirm your email" notice only on Print Page's own screens, and removes the CSS for licence and subscription screens the free plugin never shows.
 
 = Other open-source libraries in the build =
 The `build` folder also contains these npm packages. Their exact versions are pinned in `package-lock.json`.
@@ -111,10 +111,10 @@ Print Page 1.3.5 is built and tested with the versions below. The build is repro
 * bpl-tools v2.3.1 (newest: v3.2.0): version 3 changes the shared editor controls and Help page components. Moving to it needs a full test of existing blocks and settings, so it is planned for a later release.
 
 = Style preview images =
-The 10 pictures shown when you choose a button style (`src/images/previews`, built to `build/images`) are screenshots of Print Page's own button styles, made by bPlugins and licensed with the plugin (GPLv3 or later). The printer icon in them is the Flat Color Icons printer credited below.
+The 10 pictures shown when you choose a button style (`src/images/previews` in the source repository, built to `build/images`) are screenshots of Print Page's own button styles, made by bPlugins and licensed with the plugin (GPLv3 or later). The printer icon in them is the Flat Color Icons printer credited below.
 
 = Printer icons =
-The printer icons you can pick for the button (src/utils/icons.js) are inline SVGs from these open-source icon sets:
+The printer icons you can pick for the button (`src/utils/icons.js` in the source repository, compiled into `build/index.js`) are inline SVGs from these open-source icon sets:
 * Flat Color Icons by Icons8 (fcPrinter) – MIT – https://github.com/icons8/flat-color-icons
 * Font Awesome Free 6 by Fonticons, Inc. (faPrinter, "print") – icons CC BY 4.0 – https://fontawesome.com/license/free
 * Feather by Cole Bemis (fiPrinter) – MIT – https://github.com/feathericons/feather
