@@ -204,8 +204,8 @@ export const welcomeInfo = (adminUrl) => ({
 				'Security: The shortcode shows only Print Page buttons and no longer fails without an id; "Remove Elements" selectors are checked before printing.',
 				'Privacy: The Help page asks no bPlugins server (plans and prices ship with the plugin), and the style previews ship with the plugin.',
 				'Changed: The Help page and readme describe free and Pro features correctly; no Pro badge or Pro-only switches in the free editor. With Print Page Pro active, the free plugin stays idle and no longer switches Pro off. The Opt In / Opt Out link on the Plugins screen works with one click, without a pop-up.',
-				'Fixed: Uninstalling keeps the shared posts and settings while Print Page Pro is installed.',
-				'Improved: Smaller editor and Help page styles with no unused CSS, the usage-data email notice only on Print Page screens, Print Page prefixes on its own script and CSS names, every translatable text uses the print-page text domain, and the translation template is up to date.',
+				'Fixed: Uninstalling keeps the shared posts and settings while Print Page Pro is installed. The Retro and 3D Effect styles now apply their shadow spread (buttons saved before keep their look).',
+				'Improved: Smaller editor and Help page styles with no unused CSS, the usage-data email notice only on Print Page screens, Print Page prefixes on its own script and CSS names, every translatable text uses the print-page text domain and is translated on the Help and button list screens too, and the translation template is up to date.',
 				'Updated: Freemius Lite SDK 2.3.4 (Print Page\'s own copy), React Router 7.18.8 and Immer 11.2.26. Requires PHP 7.4; tested up to WordPress 7.2.',
 				'Removed: The ended Black Friday deal page and offer card, plugins closed on WordPress.org from Our Plugins, and empty translation files.'
 			],
@@ -226,34 +226,9 @@ export const welcomeInfo = (adminUrl) => ({
 				'Added: Black Friday & Cyber Monday campaign banner with dismiss controls.',
 				'Improved: Admin dashboard user experience and action links.'
 			],
-		},
-		{
-			type: 'new',
-			version: '1.3.2 - 13 Jul, 2026',
-			list: ['Added: Elementor getting started instructions.'],
-		},
-		{
-			type: 'update',
-			version: '1.3.1 - 14 Jun, 2026',
-			list: [
-				'Updated: Modernized the admin settings dashboard layout.'
-			]
-		},
-		{
-			type: 'new',
-			version: '1.3.0 - 02 Jun, 2026',
-			list: [
-				'Added: Added uninstall data clean-up option in the admin settings dashboard to wipe plugin configurations on deletion.',
-				'Added: Added uninstall.php script to securely remove all custom post types and options if the cleanup setting is enabled.',
-				'Added: Added Gulp task configurations (gulpfile.js and package.json) to automate cross-platform release packaging.',
-				'Updated: Redesigned the shortcode copy-to-clipboard UI column in the print CPT admin table for a better user experience.',
-				'Updated: Migrated PHP class controllers directly under the includes/ directory and refactored code to use namespace PrintPage to comply with standard coding guidelines.',
-				'Improved: Removed the Pro fields from the free Gutenberg editor and added short notices that name the Pro features instead.',
-				'Fixed: Fixed multiple security issues flagged by WordPress Plugin Check (PCP), including direct access checks (ABSPATH), wp_unslash sanitization for AJAX, and translation string escaping for wp_die.'
-			]
 		}
 	],
-	changelogsLimit: 5,
+	changelogsLimit: 3, // the latest 3 versions; "View More Changelogs" opens the full list on WordPress.org
 	changelogsReadMoreLabel: 'View More Changelogs',
 	proFeatures: [
 		'Custom Icon Upload', // the 10 button styles are free too, so they are not listed as Pro
