@@ -10,7 +10,7 @@
 		"print button",
 		"page print"
 	],
-	"version": "1.3.1",
+	"version": "1.3.5",
 	"textdomain": "print-page",
 	"attributes": {
 		"align": {
@@ -132,9 +132,7 @@
 		"html": false
 	},
 	"example": {
-		"attributes": {
-			"preview": true
-		}
+		"attributes": {}
 	},
 	"editorScript": [
 		"file:./index.js"

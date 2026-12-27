@@ -17,15 +17,13 @@ const Edit = props => {
 
 	useEffect(() => tabController(), [isSelected]);
 
-	const isPremium = false;
-
 	const shortcode = `[print_page id=${currentPostId}]`;
 
 	const id = `ppbPrintPage-${clientId}`;
 
 
 	return <>
-		<Settings {...{ attributes, setAttributes, isPremium }} />
+		<Settings {...{ attributes, setAttributes }} />
 
 		{CPTType === "print_page" && <ShortCode {...{ shortcode }} />}
 
